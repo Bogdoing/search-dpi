@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Прогоны поиска: локальные данные конкретной сети, в репозитории не нужны
+results/
+
+# Локальные сборки и логи ciadpi
+byedpi-win/ciadpi.exe
+byedpi-win/*.txt
+
+# Черновик списка целей
+urls/z.txt
+
+# Сборка вендоренного ByeDPI (byedpi/.gitignore покрывает то же внутри каталога)
+byedpi/ciadpi
+byedpi/*.o
