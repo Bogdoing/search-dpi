@@ -45,6 +45,16 @@ python dpi_tuner.py search --ciadpi .\byedpi-win\ciadpi.exe --urls .\urls --max-
 python dpi_tuner.py search --ciadpi .\byedpi-win\ciadpi.exe --urls .\urls --pre-config .\pre-config.txt
 ```
 
+Посмотреть, как разбираются стратегии из файла, и запустить подбор с небольшим бюджетом на корпус:
+
+```powershell
+python strategy_lang.py describe .\byebyedpi-config.txt
+python dpi_tuner.py search --ciadpi .\byedpi-win\ciadpi.exe --urls .\urls --corpus .\byebyedpi-config.txt --corpus-budget 40
+```
+
+При возобновлении поиска по корпусу с `--resume` задайте другое значение `--seed`, чтобы получить новых
+потомков. Строки с `-S` в Windows-сборке будут `invalid`; для них используйте Linux-сборку в [WSL](#7-запуск-в-wsl-linux-сборка-ciadpi).
+
 Только готовые конфигурации, без нового поиска:
 
 ```powershell
@@ -68,6 +78,9 @@ python dpi_tuner.py search --ciadpi .\byedpi-win\ciadpi.exe --urls .\urls --resu
 | ключ | смысл |
 |---|---|
 | `--max-candidates N` | бюджет кандидатов (по умолчанию 400) |
+| `--corpus PATH` | файл со стратегиями для корпусных этапов |
+| `--corpus-budget N` | дополнительный бюджет кандидатов для корпусных этапов (по умолчанию 300) |
+| `--seed N` | сид случайного генератора корпусных этапов (по умолчанию 0) |
 | `--repeats N` | сколько раз проверять каждую цель (по умолчанию 2) |
 | `--timeout SEC` | таймаут одной проверки (по умолчанию 6) |
 | `--workers N` | параллельных ciadpi (по умолчанию 3) |
@@ -112,7 +125,7 @@ python dpi_tuner.py eval --ciadpi .\byedpi-win\ciadpi.exe --urls .\urls '--tlsre
 python -m unittest -v
 ```
 
-Ожидается 59 тестов, «OK (skipped=5)». Код возврата PowerShell может показать 1 — это не ошибка,
+Ожидается 95 тестов, «OK (skipped=5)». Код возврата PowerShell может показать 1 — это не ошибка,
 а перехват вывода в stderr; смотрите итоговую строку.
 
 ## 5. Где смотреть результаты
@@ -122,6 +135,7 @@ python -m unittest -v
 | файл | что внутри |
 |---|---|
 | `strategies.txt` | лучшие варианты, одна строка = аргументы для теста ByeByeDPI |
+| `strategies_phone.txt` | лучшие варианты, которые удалось перевести в короткие ключи, с `-a1` в каждой группе |
 | `by_group.txt` | лучший вариант по каждому сервису и вердикт `работает`/`меньшинство` |
 | `verify.txt` | лучший вариант каждого сервиса, перепроверенный по **всем** URL группы |
 | `combined.txt` | одна строка с `-H:"{list:сервис}"` (экспериментально) |
@@ -162,7 +176,7 @@ cd /mnt/d/CODE/search-dpi
 python3 dpi_tuner.py diagnose --urls ./urls
 python3 dpi_tuner.py search --ciadpi ./byedpi/ciadpi --urls ./urls --pre-config ./pre-config.txt
 python3 dpi_tuner.py eval --ciadpi ./byedpi/ciadpi --urls ./urls -- --tlsrec 1+s
-python3 -m unittest -v      # 59 ok: EndToEnd/Engine здесь не пропускаются
+python3 -m unittest -v      # ожидается 95 тестов: EndToEnd/Engine здесь не пропускаются
 ```
 
 Результаты пишутся в тот же `results\` и видны из проводника. Долгий `search` не переживёт закрытия

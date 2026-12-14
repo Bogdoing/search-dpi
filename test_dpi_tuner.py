@@ -1,5 +1,6 @@
 """Офлайн-тесты: сеть и настоящий ciadpi не нужны.  Запуск: python -m unittest -v"""
 import functools
+import io
 import os
 import socket
 import stat
@@ -9,14 +10,22 @@ import tempfile
 import threading
 import types
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
 import dpi_tuner as dt
+import strategy_lang as sl
 
 
 # ---------- генератор и валидация ----------
 class StrategyTests(unittest.TestCase):
+    def test_position_repeats(self):
+        self.assertEqual(dt.parse_pos("3:5+sm"), (3, ":5+sm"))
+        self.assertEqual(dt.parse_pos("1:3:5+sm"), (1, ":3:5+sm"))
+        self.assertIsNone(dt.POS_RE.fullmatch("1:"))
+        self.assertIsNone(dt.POS_RE.fullmatch("abc"))
+
     def test_descending_positions_rejected(self):
         bad = (("--disorder", "3"), ("--split", "1"))
         self.assertFalse(dt.is_valid(bad))
@@ -241,6 +250,38 @@ class FakeProvider:
 
 
 class SearchTests(unittest.TestCase):
+    def test_corpus_search_with_real_searcher(self):
+        class CorpusProvider(FakeProvider):
+            @staticmethod
+            def cov(strategy):
+                # Корпус хранит fake и TTL отдельно, а FakeProvider ждёт их в одном Option.
+                for group in sl.split_groups(strategy):
+                    fake = tuple(dt.flatten(o for o in group.opts if o[0] in ("--fake", "--ttl")))
+                    if fake and fake[0] == "--fake" and "--ttl" in fake:
+                        return FakeProvider.cov((fake,))
+                return 0.0
+
+        ev = CorpusProvider()
+        cfg = dt.Config(max_candidates=90)
+        logs = []
+        searcher = dt.Searcher(ev, cfg, log=logs.append)
+        searcher._eval([sl.parse("-d1")])
+        used_before = searcher.used
+        candidate = sl.parse("-f-1 -t6 -r5 -r6+sh -At,r,s -s3:5+sm")
+        self.assertFalse(dt.is_valid(candidate))
+        ranked = sl.corpus_search(searcher, [candidate], seed=7, budget=70)
+
+        self.assertEqual(searcher.scores[candidate].stage, "full")
+        self.assertEqual(ranked, searcher.ranked())
+        self.assertEqual(ranked[0].coverage, 1.0)
+        self.assertEqual(ranked[0].majority_services, 1)
+        self.assertLess(len(ranked[0].strategy), len(candidate))
+        self.assertEqual(searcher.used, ev.calls)
+        self.assertEqual(searcher.used, len(searcher.scores))
+        self.assertLessEqual(searcher.used - used_before, 70)
+        self.assertLessEqual(searcher.used, cfg.max_candidates)
+        self.assertTrue(any(msg.startswith("Упрощение") for msg in logs))
+
     def test_refinement_finds_hidden_ttl(self):
         ev = FakeProvider()
         cfg = dt.Config(max_candidates=300)
@@ -607,6 +648,30 @@ class EndToEndTests(unittest.TestCase):
 
 # ---------- экспорт ----------
 class ExportTests(unittest.TestCase):
+    def test_phone_file_formats_top_strategies_with_udp_per_group(self):
+        legacy = (("-d1",), ("-a2",), ("--auto",), ("s",), ("--tlsrec",), ("1+s",))
+        merged = (("--fake", "-1", "--ttl", "8"),)
+        lower_ranked = (("--split", "3"),)
+        scores = {strategy: dt.Score(strategy, "full", ok, 10)
+                  for strategy, ok in [(lower_ranked, 2), (merged, 6), (legacy, 9)]}
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            dt.export(out, scores, [], top=2)
+            self.assertEqual((out / "strategies_phone.txt").read_text(encoding="utf-8"),
+                             "-d1 -a1 -As -r1+s -a1\n-f-1 -t8 -a1\n")
+            self.assertEqual((out / "strategies.txt").read_text(encoding="utf-8"),
+                             "-d1 -a2 --auto s --tlsrec 1+s\n--fake -1 --ttl 8\n")
+
+    def test_phone_file_skips_unrecognized_options_without_breaking_export(self):
+        strategy = (("--no-udp",), ("-d1",))
+        scores = {strategy: dt.Score(strategy, "full", 1, 1)}
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()) as stdout:
+            out = Path(d)
+            dt.export(out, scores, [], top=1)
+            self.assertEqual((out / "strategies_phone.txt").read_text(encoding="utf-8"), "")
+            self.assertEqual((out / "strategies.txt").read_text(encoding="utf-8"), "--no-udp -d1\n")
+            self.assertIn("неизвестный ключ --no-udp", stdout.getvalue())
+
     def test_files(self):
         s1 = dt.Score((("--disorder", "1"),), "full", 9, 10,
                       {"youtube": [5, 5], "discord": [4, 5]}, 120.0, 1.0)
@@ -703,6 +768,74 @@ class PreConfigTests(unittest.TestCase):
                           {"youtube": [10, 10]}, 300.0, 1.0)
         self.assertGreater(len(long_cfg.strategy), len(simple.strategy))
         self.assertLess(simple.key, long_cfg.key)
+
+
+class CorpusCliTests(unittest.TestCase):
+    def test_search_parser_corpus_options_and_defaults(self):
+        parser = dt.build_parser()
+        defaults = parser.parse_args(["search"])
+        self.assertEqual((defaults.corpus, defaults.corpus_budget, defaults.seed), (None, 300, 0))
+        explicit = parser.parse_args(["search", "--corpus", "c.txt", "--corpus-budget", "40",
+                                      "--seed", "12"])
+        self.assertEqual((explicit.corpus, explicit.corpus_budget, explicit.seed), ("c.txt", 40, 12))
+
+    def run_search(self, root, extra_args, corpus_search=None):
+        ok = dt.CheckResult(True, "ok", "http", 1)
+        blocked = dt.CheckResult(False, "timeout", "tls", 1)
+        rows = [(dt.Target("control", "control.test"), ok), (dt.Target("youtube", "blocked.test"), blocked)]
+        args = ["search", "--out", str(root), "--max-candidates", "20", "--no-verify", *extra_args]
+        parsed = dt.build_parser().parse_args(args)
+        with mock.patch.object(dt, "baseline", return_value=rows), \
+                mock.patch.object(dt, "Engine"), \
+                mock.patch.object(dt, "check_site", return_value=ok), \
+                mock.patch.object(dt, "RealEvaluator") as evaluator, \
+                mock.patch.object(dt.Searcher, "run", autospec=True) as run, \
+                mock.patch.object(sl, "corpus_search", side_effect=corpus_search) as run_corpus, \
+                redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(parsed.fn(parsed), 0)
+        return evaluator.call_args.args[0], run, run_corpus, stdout.getvalue()
+
+    def test_search_runs_corpus_before_regular_search_and_adds_budget_once(self):
+        def check_budget(searcher, corpus, *, seed, budget):
+            self.assertEqual(searcher.cfg.max_candidates, 60)
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            path = root / "corpus.txt"
+            path.write_text("-d1 -a1\n-Z9\n", encoding="utf-8")
+            cfg, run, run_corpus, output = self.run_search(
+                root, ["--corpus", str(path), "--corpus-budget", "40", "--seed", "12"], check_budget)
+
+        run.assert_called_once()
+        searcher = run.call_args.args[0]
+        self.assertIs(searcher.cfg, cfg)
+        self.assertEqual(cfg.max_candidates, 60)
+        run_corpus.assert_called_once_with(searcher, [sl.parse("-d1")], seed=12, budget=40)
+        self.assertIn(f"{path}:2: пропущено (неизвестный ключ -Z)", output)
+        self.assertIn("корпус 1 стратегий", output)
+
+    def test_search_without_corpus_keeps_regular_budget(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfg, run, run_corpus, _ = self.run_search(Path(d), ["--corpus-budget", "40", "--seed", "12"])
+        run_corpus.assert_not_called()
+        run.assert_called_once()
+        self.assertEqual(cfg.max_candidates, 20)
+
+    def test_corpus_interrupt_still_exports_scores(self):
+        def interrupt(searcher, corpus, **kwargs):
+            strategy = corpus[0]
+            searcher.scores[strategy] = dt.Score(strategy, "full", 1, 1)
+            raise KeyboardInterrupt
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            path = root / "corpus.txt"
+            path.write_text("-d1\n", encoding="utf-8")
+            _, run, _, output = self.run_search(root, ["--corpus", str(path)], interrupt)
+            run.assert_not_called()
+            self.assertIn("Прервано, сохраняем найденное", output)
+            (phone_file,) = root.glob("*/strategies_phone.txt")
+            self.assertEqual(phone_file.read_text(encoding="utf-8"), "-d1 -a1\n")
 
 
 # ---------- группы из каталога urls/ ----------

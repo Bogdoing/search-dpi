@@ -46,7 +46,7 @@ Strategy = tuple
 SPLIT_KINDS = ("--split", "--disorder", "--oob", "--disoob")
 # Формат позиции: offset[:repeats:skip][+flag1[flag2]]. Флаги: +s SNI, +h HTTP host, +n null,
 # дополнительные +e конец, +m середина. Встречаются связки: -r-5+se, -s1+sm.
-POS_RE = re.compile(r"^(-?\d+)((?:\+[shnem]+)*)$")
+POS_RE = re.compile(r"^(-?\d+)((?::\d+){0,2}(?:\+[shnem]+)*)$")
 # Рабочие конфигурации владельца занимают 9–14 параметров, поэтому потолок выше шести.
 MAX_OPTS = 16
 # --auto делит стратегию на группы: при событии (таймаут/редирект/ошибка TLS) применяется
@@ -990,6 +990,20 @@ def export(out: Path, scores: dict, groups: list, top: int) -> None:
     (out / "strategies.txt").write_text(
         "\n".join(fmt(s.strategy) for s in good[:top]) + ("\n" if good else ""), encoding="utf-8")
 
+    import strategy_lang as sl
+
+    phone_lines = []
+    for s in good[:top]:
+        # Старые пресеты и --pre-config хранят аргументы в другом разбиении на Option.
+        try:
+            strategy = sl.parse_tokens(flatten(s.strategy))
+        except sl.ParseError as e:
+            print(f"strategies_phone.txt: пропущено ({e}): {fmt(s.strategy)}")
+            continue
+        phone_lines.append(sl.fmt_short(sl.with_udp_fake(strategy, 1)))
+    (out / "strategies_phone.txt").write_text(
+        "\n".join(phone_lines) + ("\n" if phone_lines else ""), encoding="utf-8")
+
     lines, parts = [], []
     for g in groups:
         b = best_for_group(good, g)
@@ -1150,6 +1164,15 @@ def cmd_search(args) -> int:
         searcher.eval_known(known)
     print(f"Шаг 3: поиск (до {cfg.max_candidates} кандидатов, результаты в {out})")
     try:
+        if args.corpus:
+            import strategy_lang as sl
+
+            corpus, bad = sl.load_corpus(args.corpus)
+            for no, why in bad:
+                print(f"{args.corpus}:{no}: пропущено ({why})")
+            print(f"\nШаг 3.1: корпус {len(corpus)} стратегий из {args.corpus}, бюджет {args.corpus_budget}")
+            cfg.max_candidates += args.corpus_budget
+            sl.corpus_search(searcher, corpus, seed=args.seed, budget=args.corpus_budget)
         searcher.run()
     except KeyboardInterrupt:
         print("\nПрервано, сохраняем найденное")
@@ -1254,6 +1277,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="не перепроверять лучшие варианты по всем URL сервисов")
     s.add_argument("--pre-config", metavar="PATH",
                    help="файл с готовыми стратегиями (по одной на строку): проверить их до поиска")
+    s.add_argument("--corpus", metavar="PATH", help="файл с чужими стратегиями (по одной на строку)")
+    s.add_argument("--corpus-budget", type=int, default=300,
+                   help="сколько кандидатов потратить на этапы по корпусу")
+    s.add_argument("--seed", type=int, default=0, help="сид генератора случайных чисел")
     s.set_defaults(fn=cmd_search)
 
     e = sub.add_parser("eval", help="проверка одной стратегии: eval [опции] -- <аргументы ciadpi>")
