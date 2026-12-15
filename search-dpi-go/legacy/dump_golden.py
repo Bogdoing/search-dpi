@@ -172,10 +172,50 @@ def dump_strategy() -> None:
     for name in ("byebyedpi-config.txt", "pre-config.txt"):
         good, bad = sl.load_corpus(INPUT_DIR / name)
         corpus_reports[name] = {
-            "good": strat_json(good),
+            "good": [strat_json(s) for s in good],
             "good_short": [sl.fmt_short(s) for s in good],
             "bad": [[no, why] for no, why in bad],
         }
+
+    # canon / is_valid / auto_groups (строгий валидатор генератора).
+    validity_inputs = [
+        [["--tlsrec", "1+s"], ["--fake", "-1"], ["--ttl", "8"], ["--split", "3+s"],
+         ["--disorder", "1"], ["--fake-sni", "google.com"]],
+        [["--split", "1"], ["--disorder", "1"], ["--split", "1+s"], ["--disorder", "1+s"]],
+        [["--split", "3+s"], ["--split", "1+s"], ["--disorder", "2+s"]],
+        [["--disorder", "3+s"], ["--split", "1+s"]],
+        [["--split", "1+s"], ["--split", "1+s"]],
+        [["--fake-sni", "google.com"]],
+        [["--fake", "-1"], ["--fake-sni", "google.com"]],
+        [["--auto", "t,r,s"], ["--disorder", "1"]],
+        [["--disorder", "1"], ["--auto", "t,r,s"]],
+        [["--disorder", "1"], ["--auto", "t,r,s"], ["--disorder", "1"]],
+        [["--disorder", "1"], ["--auto", "t,r,s"], ["--fake", "-1"], ["--fake", "-3"]],
+        [["--disorder", "1"], ["--disorder", "2"]],
+        [["--disorder", "-1"]],
+        [["--disorder", "1:2:3"]],
+        [["--split", "1"] for _ in range(d.MAX_OPTS + 1)],
+        [["--split", str(i + 1)] for i in range(d.MAX_OPTS)],
+        [["--split", "1"], ["--tlsrec", "1+s"], ["--tlsrec", "2+s"]],
+    ]
+    validity = []
+    for raw_s in validity_inputs:
+        s = tuple(tuple(o) for o in raw_s)
+        groups = d.auto_groups(s)
+        validity.append({
+            "input": raw_s,
+            "auto_groups": [[opt_json(o) for o in g] for g in groups],
+            "is_valid": d.is_valid(s),
+            "canon": strat_json(d.canon(s)),
+            "canon_fmt": d.fmt(d.canon(s)),
+        })
+
+    import shlex
+    quote_inputs = [
+        "", "abc", "1+s", "-5+se", "google.com", "a b", "it's", "Привет",
+        "a=b,c:d/e-f_g@h%i+j", 'a"b', "a\\b", "$HOME", "a*b",
+    ]
+    quote_cases = [{"input": x, "quoted": shlex.quote(x)} for x in quote_inputs]
 
     write_json("strategy.json", {
         "parse": parse_cases,
@@ -183,6 +223,8 @@ def dump_strategy() -> None:
         "pos": pos_cases,
         "pre_config": pre_config_strategies,
         "corpus": corpus_reports,
+        "validity": validity,
+        "shlex_quote": quote_cases,
         "constants": {
             "MAX_OPTS_strict": d.MAX_OPTS,
             "MAX_OPTS_why": sl.MAX_OPTS,

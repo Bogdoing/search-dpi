@@ -96,3 +96,99 @@
 - Отличие от Python: согласно ADR-1 метрика простоты в Go считается по
   раздельной модели; согласно ADR-6 последовательности RNG не совпадают с Python.
 - Нужно проверить владельцу: нет, решения зафиксированы.
+
+### 2026-12-15 — этап 1.1 — типы модели стратегии
+
+- Что обнаружено: в Python две модели `Option` (слитная в `dpi_tuner` и раздельная в `strategy_lang`); по ADR-1 в Go одна раздельная модель.
+- Где в Python: `dpi_tuner.py` (комментарии `Option`/`Strategy`), `strategy_lang.py` (`Option`, `Pos`, `Group`).
+- Что сделано в Go: `core/strategy/option.go` — `Option{Name, Args}`, `Strategy{Options, Raw}`, `Pos` (`parse.go`), `Group`; методы `Tokens`, `Equal`, `Key`, `Kind`, `Clone`, `Flatten`, `New`, `FromOptions`.
+- Отличие от Python: нет по смыслу; `Raw` добавлен согласно ADR-2.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.2 — таблица ключей ciadpi
+
+- Что обнаружено: `_SPECS` в `strategy_lang` хранит короткое/каноническое имя, наличие аргумента и роль; `--timeout` — алиас `-T`.
+- Где в Python: `strategy_lang.py:_SPECS`, `SHORT`, `LONG`, `_BY_CANON`.
+- Что сделано в Go: `parse.go` — `Specs` срезом, `shortSpecs`/`longSpecs`/`byCanon` и `--timeout`; роли `pos`/`mod`/`udp`/`auto`/`scope`.
+- Отличие от Python: нет.
+- Нужно проверить владельцу: набор ключей сверять с актуальным `ciadpi --help` при изменениях (сейчас перенос как есть).
+
+### 2026-12-15 — этап 1.3 — разбор стратегий и shlex
+
+- Что обнаружено: `parse_tokens` понимает `-s3:5+sm`, `-f-200`, `-At,r,s`, `--auto=torst`, кластеры `-SY`; `parse` использует `shlex.split(posix=True)`. Своя реализация `shlex` нужна из-за кавычек и экранирования.
+- Где в Python: `strategy_lang.py:parse_tokens`, `parse`.
+- Что сделано в Go: `parse.go` — `ParseTokens`, `Parse`, `ShlexSplit`, `PyRepr`, обработка `--key=value`, кластеров, ошибок с теми же текстами; отдельно исправлены `No escaped character` для висящего `\` и сохранение `\`+символ в двойных кавычках.
+- Отличие от Python: нет (таблица `ShlexSplit` сверена с Python на кавычках, переводах строки и экранировании); `Parse` возвращает `*ParseError` теми же сообщениями.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.4 — печать и описание
+
+- Что обнаружено: `fmt_short` печатает короткими ключами (`-n`/`-l`/`-e` с пробелом), `fmt_long` экранирует как `shlex.quote`, `flatten` разворачивает токены, `describe` выводит группы по-русски.
+- Где в Python: `strategy_lang.py:flatten`, `fmt_long`, `fmt_short`, `describe`.
+- Что сделано в Go: `parse.go`/`strategy.go` — `FmtShort`, `FmtLong`, `Fmt`, `Flatten`, `ShlexQuote`, `Describe`; golden `strategy.json` сверяет `fmt`/`fmt_short`/`fmt_long`/`describe`.
+- Отличие от Python: `FmtShort` возвращает ошибку на неизвестный параметр/число аргументов вместо исключения; для корректных стратегий вывод совпадает.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.5 — позиция `Pos`
+
+- Что обнаружено: формы позиции в `dpi_tuner.POS_RE` и `strategy_lang._POS` различаются записью, но смысл один (offset, repeats/skip, flags).
+- Где в Python: `dpi_tuner.py:POS_RE/parse_pos`, `strategy_lang.py:Pos`.
+- Что сделано в Go: `ParsePos` (форма `dpi_tuner`), `ParseFullPos`, `Pos.String`; golden `pos` сверяет обе формы, `strategy.json` — валидность.
+- Отличие от Python: нет.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.6 — группы `--auto`
+
+- Что обнаружено: `split_groups`/`join_groups` должны сохранять ведущий `--auto` как группу с триггером, не создавая пустую; `Group.Trigger` — указатель, nil для группы по умолчанию.
+- Где в Python: `strategy_lang.py:split_groups`, `join_groups`.
+- Что сделано в Go: `strategy.go` — `SplitGroups`, `JoinGroups`; golden `groups`/`joined`, тесты `TestLeadingAuto`, `TestGroupsRoundTrip`.
+- Отличие от Python: нет.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.7 — нормализация
+
+- Что обнаружено: `clean` разбирает слитные параметры, убирает `--udp-fake` и пустые группы и возвращает `None`, если нечего оставить; `repair` удаляет модификаторы fake без `--fake`; `add_timeout` добавляет `-T` только при триггере `t` и отсутствии `-T`.
+- Где в Python: `strategy_lang.py:clean`, `strip_udp`, `with_udp_fake`, `repair`, `add_timeout`, `_has_t`.
+- Что сделано в Go: `strategy.go` — `Clean` (`*Strategy`, nil при пустом/ошибке), `StripUDP`, `WithUDPFake`, `Repair` (nil при пустом), `AddTimeout` (clone, сохраняет `Raw` без изменений).
+- Отличие от Python: `Clean`/`Repair` возвращают `*Strategy` вместо `None`, поведение совпадает; `AddTimeout` при отсутствии изменений возвращает копию с сохранённым `Raw`.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.8 — валидаторы
+
+- Что обнаружено: строгий `is_valid` проверяет группы `--auto`, дубли, число fake/tlsrec, зависимость fake-модификаторов, возрастание позиций по суффиксам и `MAX_OPTS=16`; мягкий `why_invalid` проверяет только синтаксис с `MAX_OPTS=48` и `MAX_GROUPS=6` и даёт тексты причин.
+- Где в Python: `dpi_tuner.py:is_valid/auto_groups/kind/parse_pos`, `strategy_lang.py:why_invalid/syntax_ok`.
+- Что сделано в Go: `ValidStrict`, `AutoGroups`, `IsAuto`, `WhyInvalid`, `SyntaxOK`, константы `MaxOptsStrict=16`, `MaxOptsWhy=48`, `MaxGroups=6`; golden `validity` и `parse_errors`/`why_invalid`; тесты перенесены.
+- Отличие от Python: `IsAuto` принимает `Option` (в Go модель раздельная), смысл прежний; `WhyInvalid` возвращает `""` вместо `None`.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.9 — канонический порядок
+
+- Что обнаружено: `canon` сортирует split по суффиксу и позиции, затем fake, fake-модификаторы, tlsrec, остальные; в Python сортировка по кортежу зависит от слитной модели, в Go — от раздельной (ADR-1).
+- Где в Python: `dpi_tuner.py:canon`, `_KIND_ORDER`, `parse_pos`.
+- Что сделано в Go: `Canon` со стабильной сортировкой и дедупликацией (`sort.SliceStable`), порядок групп `split/fake/fakemod/tlsrec/other`; golden `canon`/`canon_fmt`; тест `TestCanonPutsFakeModifierRightAfterFake`.
+- Отличие от Python: да, по ADR-1 `--fake -1 --ttl 8` — два параметра, поэтому `--ttl` (other) идёт после `tlsrec`; golden по раздельным входам Python совпадает, слитный пример из старого `StrategyTests` адаптирован.
+- Нужно проверить владельцу: нет (следствие принятого ADR-1).
+
+### 2026-12-15 — этап 1.10 — ключ стратегии
+
+- Что обнаружено: `Strategy.Key()` должен быть канонической длинной строкой с экранированием, пригодной для словарей и `--resume` (ADR-4).
+- Где в Python: `strategy_lang.py:fmt_long` (ключи словарей по `Strategy`-кортежу).
+- Что сделано в Go: `Strategy.Key()` = `FmtLong`; тесты `TestKeyUsesCanonicalLongForm` (слитные/раздельные формы, кавычки), `Clone` не разделяет аргументы.
+- Отличие от Python: ключ — строка вместо кортежа, согласно ADR-4.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.11 — чтение pre-config и корпуса
+
+- Что обнаружено: `read_strategies` читает `--pre-config` как токены каждой строки без переписывания; `load_corpus` парсит/чистит строки, пропускает комментарии/пустые/дубли, собирает `bad` с номерами строк.
+- Где в Python: `dpi_tuner.py:read_strategies`, `strategy_lang.py:load_corpus`.
+- Что сделано в Go: `ReadStrategies` (сохраняет `Raw` для запуска — ADR-2), `LoadCorpus` (`BadLine{Line, Why}`), `splitLines`; golden `pre_config`/`corpus` на замороженных входах; тесты `TestReadStrategiesParsesShortSyntax`, `TestLoadCorpusSkipsCommentsDupesAndReportsBad`.
+- Отличие от Python: `LoadCorpus` возвращает `BadLine` структурой вместо пар; ключ дедупликации — `FmtLong`, как в Python.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-15 — этап 1.12 — тесты и golden
+
+- Что обнаружено: для этапа нужны перенос тестов `ParseTests`, `GroupTests`, `ValidityTests`, `CorpusFileTests`, валидационных частей `StrategyTests`/`AutoLayerTests`, круговой `parse→fmt_short→parse` и `parse→fmt_long→parse` для всех строк корпуса, таблица ошибок; часть `StrategyTests` (`base_options`, `mutate_option`, `presets`, `chains`) и `AutoLayerTests` (`auto_layers`, `run`) зависят от генератора/поиска и проверяется на этапах 2/5.
+- Где в Python: `test_strategy_lang.py`, `test_dpi_tuner.py`.
+- Что сделано в Go: `core/strategy/strategy_test.go`, `golden_test.go`; генератор golden дополнен `validity`/`shlex_quote` и исправлена запись `corpus.good` как списка параметров (ранее ошибочно плоский список), golden перегенерирован и воспроизводим побайтно; `go test ./core/strategy -run Golden` и все `go test ./...` зелёные, `go vet ./...`, `gofmt -l .` пусто, Python `python -m unittest -v` — 95 тестов, 5 skipped.
+- Отличие от Python: golden `strategy.json` расширен; случайные операторы по-прежнему без golden (ADR-6); `corpus.good` хранит полный список параметров.
+- Нужно проверить владельцу: при желании — прогнать CI на GitHub после push; следующий этап — 2 (`gen`), включая оставшиеся golden `gen.json`/`operators.json` и тесты генератора.

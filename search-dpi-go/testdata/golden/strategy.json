@@ -11337,262 +11337,930 @@
   "byebyedpi-config.txt": {
    "good": [
     [
-     "('--fake', '-200')",
-     "('--fake-tls-mod', 'r')",
-     "('--split', '3:5+sm')",
-     "('--auto', 's')",
-     "('--disorder', '1')",
-     "('--split', '4+sm')",
-     "('--split', '8+sh')",
-     "('--fake', '-300')",
-     "('--disorder', '6+sh')",
-     "('--auto', 't,r,s')",
-     "('--oob', '2')",
-     "('--fake', '-30')",
-     "('--auto', 's')",
-     "('--tlsrec', '5')",
-     "('--mod-http', 'h')",
-     "('--tlsrec', '6+sh')",
-     "('--fake', '-250')",
-     "('--split', '2:7+s')",
-     "('--split', '3:6+sm')",
-     "('--auto', 't,r,s')",
-     "('--split', '3:5+sm')",
-     "('--split', '6+s')",
-     "('--split', '7:9+s')",
-     "('--disoob', '30+sm')"
+     [
+      "--fake",
+      "-200"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--split",
+      "3:5+sm"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "4+sm"
+     ],
+     [
+      "--split",
+      "8+sh"
+     ],
+     [
+      "--fake",
+      "-300"
+     ],
+     [
+      "--disorder",
+      "6+sh"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--oob",
+      "2"
+     ],
+     [
+      "--fake",
+      "-30"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--tlsrec",
+      "5"
+     ],
+     [
+      "--mod-http",
+      "h"
+     ],
+     [
+      "--tlsrec",
+      "6+sh"
+     ],
+     [
+      "--fake",
+      "-250"
+     ],
+     [
+      "--split",
+      "2:7+s"
+     ],
+     [
+      "--split",
+      "3:6+sm"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--split",
+      "3:5+sm"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--split",
+      "7:9+s"
+     ],
+     [
+      "--disoob",
+      "30+sm"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')",
-     "('--tlsrec', '1+s')",
-     "('--md5sig',)",
-     "('--auto', 's')",
-     "('--disorder', '1')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')",
-     "('--md5sig',)"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ],
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--md5sig"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ],
+     [
+      "--md5sig"
+     ]
     ],
     [
-     "('--disoob', '2')",
-     "('--split', '2')",
-     "('--split', '3+s')",
-     "('--tlsrec', '3')",
-     "('--split', '4')",
-     "('--tlsrec', '4')",
-     "('--split', '5+s')",
-     "('--tlsrec', '5+s')",
-     "('--split', '6')",
-     "('--split', '7+s')",
-     "('--tlsrec', '8')",
-     "('--split', '9+s')",
-     "('--fake-tls-mod', 'r')",
-     "('--mod-http', 'h,d,r')",
-     "('--auto', 't,r')",
-     "('--split', '2+s')",
-     "('--tlsrec', '2')",
-     "('--disorder', '2')",
-     "('--split', '3')",
-     "('--tlsrec', '3')",
-     "('--tlsrec', '4')",
-     "('--split', '4')",
-     "('--disorder', '5+s')",
-     "('--tlsrec', '5')",
-     "('--disorder', '6')",
-     "('--split', '7+s')",
-     "('--disorder', '7')"
+     [
+      "--disoob",
+      "2"
+     ],
+     [
+      "--split",
+      "2"
+     ],
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--tlsrec",
+      "3"
+     ],
+     [
+      "--split",
+      "4"
+     ],
+     [
+      "--tlsrec",
+      "4"
+     ],
+     [
+      "--split",
+      "5+s"
+     ],
+     [
+      "--tlsrec",
+      "5+s"
+     ],
+     [
+      "--split",
+      "6"
+     ],
+     [
+      "--split",
+      "7+s"
+     ],
+     [
+      "--tlsrec",
+      "8"
+     ],
+     [
+      "--split",
+      "9+s"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--mod-http",
+      "h,d,r"
+     ],
+     [
+      "--auto",
+      "t,r"
+     ],
+     [
+      "--split",
+      "2+s"
+     ],
+     [
+      "--tlsrec",
+      "2"
+     ],
+     [
+      "--disorder",
+      "2"
+     ],
+     [
+      "--split",
+      "3"
+     ],
+     [
+      "--tlsrec",
+      "3"
+     ],
+     [
+      "--tlsrec",
+      "4"
+     ],
+     [
+      "--split",
+      "4"
+     ],
+     [
+      "--disorder",
+      "5+s"
+     ],
+     [
+      "--tlsrec",
+      "5"
+     ],
+     [
+      "--disorder",
+      "6"
+     ],
+     [
+      "--split",
+      "7+s"
+     ],
+     [
+      "--disorder",
+      "7"
+     ]
     ],
     [
-     "('--oob', '1')",
-     "('--disorder', '1')",
-     "('--auto', 't,r,s')",
-     "('--split', '1')",
-     "('--disorder', '1')",
-     "('--split', '5+s')",
-     "('--split', '10+s')",
-     "('--split', '15+s')",
-     "('--split', '20+s')",
-     "('--tlsrec', '1+s')",
-     "('--md5sig',)",
-     "('--auto', 's')",
-     "('--split', '1')",
-     "('--disorder', '1')",
-     "('--split', '5+s')",
-     "('--split', '10+s')",
-     "('--split', '15+s')",
-     "('--split', '20+s')",
-     "('--md5sig',)"
+     [
+      "--oob",
+      "1"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "5+s"
+     ],
+     [
+      "--split",
+      "10+s"
+     ],
+     [
+      "--split",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--md5sig"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "5+s"
+     ],
+     [
+      "--split",
+      "10+s"
+     ],
+     [
+      "--split",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--md5sig"
+     ]
     ],
     [
-     "('--fake-sni', 'google.com')",
-     "('--fake-tls-mod', 'r')",
-     "('--fake', '-204')",
-     "('--split', '1:5+sm')",
-     "('--auto', 's')",
-     "('--disorder', '1')",
-     "('--split', '3+s')",
-     "('--split', '5+s')",
-     "('--disoob', '7')",
-     "('--auto', 's')",
-     "('--oob', '2')",
-     "('--fake', '-43')",
-     "('--auto', 's')",
-     "('--tlsrec', '5')",
-     "('--mod-http', 'h')",
-     "('--split', '1:5+s')",
-     "('--split', '3:7+sm')"
+     [
+      "--fake-sni",
+      "google.com"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--fake",
+      "-204"
+     ],
+     [
+      "--split",
+      "1:5+sm"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--split",
+      "5+s"
+     ],
+     [
+      "--disoob",
+      "7"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--oob",
+      "2"
+     ],
+     [
+      "--fake",
+      "-43"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--tlsrec",
+      "5"
+     ],
+     [
+      "--mod-http",
+      "h"
+     ],
+     [
+      "--split",
+      "1:5+s"
+     ],
+     [
+      "--split",
+      "3:7+sm"
+     ]
     ],
     [
-     "('--fake-sni', 'google.com')",
-     "('--fake-tls-mod', 'r')",
-     "('--fake', '-205')",
-     "('--auto', 's')",
-     "('--split', '1:3+sm')",
-     "('--auto', 's')",
-     "('--split', '5:8+sm')",
-     "('--auto', 's')",
-     "('--disorder', '3')",
-     "('--disoob', '7')",
-     "('--oob', '2')",
-     "('--fake', '-43')",
-     "('--fake', '-85')",
-     "('--fake', '-165')",
-     "('--tlsrec', '5')",
-     "('--mod-http', 'h')"
+     [
+      "--fake-sni",
+      "google.com"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--fake",
+      "-205"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--split",
+      "1:3+sm"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--split",
+      "5:8+sm"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--disorder",
+      "3"
+     ],
+     [
+      "--disoob",
+      "7"
+     ],
+     [
+      "--oob",
+      "2"
+     ],
+     [
+      "--fake",
+      "-43"
+     ],
+     [
+      "--fake",
+      "-85"
+     ],
+     [
+      "--fake",
+      "-165"
+     ],
+     [
+      "--tlsrec",
+      "5"
+     ],
+     [
+      "--mod-http",
+      "h"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--split', '1')",
-     "('--disoob', '1')",
-     "('--auto', 'r')",
-     "('--split', '5')",
-     "('--oob', '1+s')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--disoob",
+      "1"
+     ],
+     [
+      "--auto",
+      "r"
+     ],
+     [
+      "--split",
+      "5"
+     ],
+     [
+      "--oob",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ]
     ],
     [
-     "('--fake', '1+nme')",
-     "('--ttl', '6')",
-     "('--auto', 's')",
-     "('--fake-sni', 'google.com')",
-     "('--fake-tls-mod', 'r')",
-     "('--split', '1:6+sm')",
-     "('--auto', 's')",
-     "('--split', '5:12+sm')",
-     "('--auto', 's')",
-     "('--disorder', '3')",
-     "('--disoob', '7')",
-     "('--tlsrec', '6')",
-     "('--mod-http', 'h')"
+     [
+      "--fake",
+      "1+nme"
+     ],
+     [
+      "--ttl",
+      "6"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--fake-sni",
+      "google.com"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--split",
+      "1:6+sm"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--split",
+      "5:12+sm"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--disorder",
+      "3"
+     ],
+     [
+      "--disoob",
+      "7"
+     ],
+     [
+      "--tlsrec",
+      "6"
+     ],
+     [
+      "--mod-http",
+      "h"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--split', '1+s')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--split', '1+s')",
-     "('--disorder', '1+s')",
-     "('--split', '3+s')",
-     "('--disorder', '6+s')",
-     "('--split', '12+s')",
-     "('--disorder', '14+s')",
-     "('--split', '20+s')",
-     "('--disorder', '24+s')",
-     "('--split', '30+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "1+s"
+     ],
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--disorder",
+      "6+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "14+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "24+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ]
     ],
     [
-     "('--oob', '1')",
-     "('--auto', 't,r,s')",
-     "('--fake', '-1')",
-     "('--auto', 'r,s')",
-     "('--oob', '1')",
-     "('--auto', 't')",
-     "('--tlsrec', '1+s')",
-     "('--fake', '-1')",
-     "('--ttl', '6')"
+     [
+      "--oob",
+      "1"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--auto",
+      "r,s"
+     ],
+     [
+      "--oob",
+      "1"
+     ],
+     [
+      "--auto",
+      "t"
+     ],
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--ttl",
+      "6"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--split', '1+s')",
-     "('--split', '3+s')",
-     "('--split', '6+s')",
-     "('--split', '9+s')",
-     "('--split', '12+s')",
-     "('--split', '15+s')",
-     "('--split', '20+s')",
-     "('--split', '30+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--split",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--split",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ]
     ],
     [
-     "('--tlsrec', '-1+s')",
-     "('--oob', '20+sm')",
-     "('--split', '3:7+sm')",
-     "('--disorder', '5:3+sm')",
-     "('--fake', '300+s')",
-     "('--fake-tls-mod', 'r')",
-     "('--fake', '-1')"
+     [
+      "--tlsrec",
+      "-1+s"
+     ],
+     [
+      "--oob",
+      "20+sm"
+     ],
+     [
+      "--split",
+      "3:7+sm"
+     ],
+     [
+      "--disorder",
+      "5:3+sm"
+     ],
+     [
+      "--fake",
+      "300+s"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--fake",
+      "-1"
+     ]
     ],
     [
-     "('--fake', '-1')",
-     "('--ttl', '8')",
-     "('--split', '1+s')",
-     "('--disorder', '3+s')"
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--ttl",
+      "8"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ]
     ],
     [
-     "('--tlsrec', '5+s')",
-     "('--split', '25+s')",
-     "('--auto', 't,r,s')",
-     "('--split', '50')",
-     "('--tlsrec', '5+s')",
-     "('--split', '50+s')"
+     [
+      "--tlsrec",
+      "5+s"
+     ],
+     [
+      "--split",
+      "25+s"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--split",
+      "50"
+     ],
+     [
+      "--tlsrec",
+      "5+s"
+     ],
+     [
+      "--split",
+      "50+s"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--split', '4')",
-     "('--disorder', '8')",
-     "('--split', '1+s')",
-     "('--disorder', '5+s')",
-     "('--split', '10+s')",
-     "('--disorder', '20+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "4"
+     ],
+     [
+      "--disorder",
+      "8"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "5+s"
+     ],
+     [
+      "--split",
+      "10+s"
+     ],
+     [
+      "--disorder",
+      "20+s"
+     ]
     ],
     [
-     "('--fake-sni', 'google.com')",
-     "('--fake-tls-mod', 'r')",
-     "('--disorder', '5+sm')",
-     "('--fake', '3+sm')",
-     "('--oob', '2')",
-     "('--ttl', '4')"
+     [
+      "--fake-sni",
+      "google.com"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--disorder",
+      "5+sm"
+     ],
+     [
+      "--fake",
+      "3+sm"
+     ],
+     [
+      "--oob",
+      "2"
+     ],
+     [
+      "--ttl",
+      "4"
+     ]
     ]
    ],
    "good_short": [
@@ -11619,80 +12287,270 @@
   "pre-config.txt": {
    "good": [
     [
-     "('--disorder', '1')",
-     "('--split', '1+s')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--split', '1+s')",
-     "('--split', '3+s')",
-     "('--split', '6+s')",
-     "('--split', '9+s')",
-     "('--split', '12+s')",
-     "('--split', '15+s')",
-     "('--split', '20+s')",
-     "('--split', '30+s')"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--split",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--split",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ]
     ],
     [
-     "('--disorder', '1')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')",
-     "('--tlsrec', '1+s')",
-     "('--md5sig',)",
-     "('--auto', 's')",
-     "('--disorder', '1')",
-     "('--disorder', '3+s')",
-     "('--split', '6+s')",
-     "('--disorder', '9+s')",
-     "('--split', '12+s')",
-     "('--disorder', '15+s')",
-     "('--split', '20+s')",
-     "('--disorder', '25+s')",
-     "('--split', '30+s')",
-     "('--disorder', '35+s')",
-     "('--md5sig',)"
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ],
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--md5sig"
+     ],
+     [
+      "--auto",
+      "s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "6+s"
+     ],
+     [
+      "--disorder",
+      "9+s"
+     ],
+     [
+      "--split",
+      "12+s"
+     ],
+     [
+      "--disorder",
+      "15+s"
+     ],
+     [
+      "--split",
+      "20+s"
+     ],
+     [
+      "--disorder",
+      "25+s"
+     ],
+     [
+      "--split",
+      "30+s"
+     ],
+     [
+      "--disorder",
+      "35+s"
+     ],
+     [
+      "--md5sig"
+     ]
     ],
     [
-     "('--oob', '1')",
-     "('--fake', '-1')",
-     "('--tlsrec', '-5+se')"
+     [
+      "--oob",
+      "1"
+     ],
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--tlsrec",
+      "-5+se"
+     ]
     ],
     [
-     "('--oob', '1')",
-     "('--tlsrec', '-5+se')",
-     "('--auto', 't,r,s')",
-     "('--disorder', '1')",
-     "('--fake-sni', 'google.com')",
-     "('--fake-tls-mod', 'r')",
-     "('--fake', '-1')"
+     [
+      "--oob",
+      "1"
+     ],
+     [
+      "--tlsrec",
+      "-5+se"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--fake-sni",
+      "google.com"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--fake",
+      "-1"
+     ]
     ],
     [
-     "('--oob', '1')",
-     "('--tlsrec', '-5+se')",
-     "('--auto', 't,r,s')",
-     "('--disorder', '1')",
-     "('--fake-sni', 'google.com')",
-     "('--fake-tls-mod', 'r')",
-     "('--fake', '-1')",
-     "('--auto', 't,r,s')",
-     "('--tlsrec', '1+s')",
-     "('-T', '1')"
+     [
+      "--oob",
+      "1"
+     ],
+     [
+      "--tlsrec",
+      "-5+se"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--fake-sni",
+      "google.com"
+     ],
+     [
+      "--fake-tls-mod",
+      "r"
+     ],
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--auto",
+      "t,r,s"
+     ],
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "-T",
+      "1"
+     ]
     ]
    ],
    "good_short": [
@@ -11706,6 +12564,1036 @@
    "bad": []
   }
  },
+ "validity": [
+  {
+   "input": [
+    [
+     "--tlsrec",
+     "1+s"
+    ],
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--ttl",
+     "8"
+    ],
+    [
+     "--split",
+     "3+s"
+    ],
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--fake-sni",
+     "google.com"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--ttl",
+      "8"
+     ],
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--fake-sni",
+      "google.com"
+     ]
+    ]
+   ],
+   "is_valid": true,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--split",
+     "3+s"
+    ],
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--fake-sni",
+     "google.com"
+    ],
+    [
+     "--tlsrec",
+     "1+s"
+    ],
+    [
+     "--ttl",
+     "8"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --split 3+s --fake -1 --fake-sni google.com --tlsrec 1+s --ttl 8"
+  },
+  {
+   "input": [
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--split",
+     "1+s"
+    ],
+    [
+     "--disorder",
+     "1+s"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "1+s"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--disorder",
+     "1+s"
+    ],
+    [
+     "--split",
+     "1+s"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --split 1 --disorder 1+s --split 1+s"
+  },
+  {
+   "input": [
+    [
+     "--split",
+     "3+s"
+    ],
+    [
+     "--split",
+     "1+s"
+    ],
+    [
+     "--disorder",
+     "2+s"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--split",
+      "3+s"
+     ],
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--disorder",
+      "2+s"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--split",
+     "1+s"
+    ],
+    [
+     "--disorder",
+     "2+s"
+    ],
+    [
+     "--split",
+     "3+s"
+    ]
+   ],
+   "canon_fmt": "--split 1+s --disorder 2+s --split 3+s"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "3+s"
+    ],
+    [
+     "--split",
+     "1+s"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "3+s"
+     ],
+     [
+      "--split",
+      "1+s"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--split",
+     "1+s"
+    ],
+    [
+     "--disorder",
+     "3+s"
+    ]
+   ],
+   "canon_fmt": "--split 1+s --disorder 3+s"
+  },
+  {
+   "input": [
+    [
+     "--split",
+     "1+s"
+    ],
+    [
+     "--split",
+     "1+s"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--split",
+      "1+s"
+     ],
+     [
+      "--split",
+      "1+s"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--split",
+     "1+s"
+    ]
+   ],
+   "canon_fmt": "--split 1+s"
+  },
+  {
+   "input": [
+    [
+     "--fake-sni",
+     "google.com"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--fake-sni",
+      "google.com"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--fake-sni",
+     "google.com"
+    ]
+   ],
+   "canon_fmt": "--fake-sni google.com"
+  },
+  {
+   "input": [
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--fake-sni",
+     "google.com"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--fake-sni",
+      "google.com"
+     ]
+    ]
+   ],
+   "is_valid": true,
+   "canon": [
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--fake-sni",
+     "google.com"
+    ]
+   ],
+   "canon_fmt": "--fake -1 --fake-sni google.com"
+  },
+  {
+   "input": [
+    [
+     "--auto",
+     "t,r,s"
+    ],
+    [
+     "--disorder",
+     "1"
+    ]
+   ],
+   "auto_groups": [
+    [],
+    [
+     [
+      "--disorder",
+      "1"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --auto t,r,s"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "1"
+     ]
+    ],
+    []
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --auto t,r,s"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ],
+    [
+     "--disorder",
+     "1"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "1"
+     ]
+    ],
+    [
+     [
+      "--disorder",
+      "1"
+     ]
+    ]
+   ],
+   "is_valid": true,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --auto t,r,s"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ],
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--fake",
+     "-3"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "1"
+     ]
+    ],
+    [
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--fake",
+      "-3"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--fake",
+     "-3"
+    ],
+    [
+     "--auto",
+     "t,r,s"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --fake -1 --fake -3 --auto t,r,s"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--disorder",
+     "2"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "1"
+     ],
+     [
+      "--disorder",
+      "2"
+     ]
+    ]
+   ],
+   "is_valid": true,
+   "canon": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--disorder",
+     "2"
+    ]
+   ],
+   "canon_fmt": "--disorder 1 --disorder 2"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "-1"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "-1"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--disorder",
+     "-1"
+    ]
+   ],
+   "canon_fmt": "--disorder -1"
+  },
+  {
+   "input": [
+    [
+     "--disorder",
+     "1:2:3"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--disorder",
+      "1:2:3"
+     ]
+    ]
+   ],
+   "is_valid": true,
+   "canon": [
+    [
+     "--disorder",
+     "1:2:3"
+    ]
+   ],
+   "canon_fmt": "--disorder 1:2:3"
+  },
+  {
+   "input": [
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "1"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "1"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--split",
+     "1"
+    ]
+   ],
+   "canon_fmt": "--split 1"
+  },
+  {
+   "input": [
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "2"
+    ],
+    [
+     "--split",
+     "3"
+    ],
+    [
+     "--split",
+     "4"
+    ],
+    [
+     "--split",
+     "5"
+    ],
+    [
+     "--split",
+     "6"
+    ],
+    [
+     "--split",
+     "7"
+    ],
+    [
+     "--split",
+     "8"
+    ],
+    [
+     "--split",
+     "9"
+    ],
+    [
+     "--split",
+     "10"
+    ],
+    [
+     "--split",
+     "11"
+    ],
+    [
+     "--split",
+     "12"
+    ],
+    [
+     "--split",
+     "13"
+    ],
+    [
+     "--split",
+     "14"
+    ],
+    [
+     "--split",
+     "15"
+    ],
+    [
+     "--split",
+     "16"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--split",
+      "2"
+     ],
+     [
+      "--split",
+      "3"
+     ],
+     [
+      "--split",
+      "4"
+     ],
+     [
+      "--split",
+      "5"
+     ],
+     [
+      "--split",
+      "6"
+     ],
+     [
+      "--split",
+      "7"
+     ],
+     [
+      "--split",
+      "8"
+     ],
+     [
+      "--split",
+      "9"
+     ],
+     [
+      "--split",
+      "10"
+     ],
+     [
+      "--split",
+      "11"
+     ],
+     [
+      "--split",
+      "12"
+     ],
+     [
+      "--split",
+      "13"
+     ],
+     [
+      "--split",
+      "14"
+     ],
+     [
+      "--split",
+      "15"
+     ],
+     [
+      "--split",
+      "16"
+     ]
+    ]
+   ],
+   "is_valid": true,
+   "canon": [
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--split",
+     "2"
+    ],
+    [
+     "--split",
+     "3"
+    ],
+    [
+     "--split",
+     "4"
+    ],
+    [
+     "--split",
+     "5"
+    ],
+    [
+     "--split",
+     "6"
+    ],
+    [
+     "--split",
+     "7"
+    ],
+    [
+     "--split",
+     "8"
+    ],
+    [
+     "--split",
+     "9"
+    ],
+    [
+     "--split",
+     "10"
+    ],
+    [
+     "--split",
+     "11"
+    ],
+    [
+     "--split",
+     "12"
+    ],
+    [
+     "--split",
+     "13"
+    ],
+    [
+     "--split",
+     "14"
+    ],
+    [
+     "--split",
+     "15"
+    ],
+    [
+     "--split",
+     "16"
+    ]
+   ],
+   "canon_fmt": "--split 1 --split 2 --split 3 --split 4 --split 5 --split 6 --split 7 --split 8 --split 9 --split 10 --split 11 --split 12 --split 13 --split 14 --split 15 --split 16"
+  },
+  {
+   "input": [
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--tlsrec",
+     "1+s"
+    ],
+    [
+     "--tlsrec",
+     "2+s"
+    ]
+   ],
+   "auto_groups": [
+    [
+     [
+      "--split",
+      "1"
+     ],
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--tlsrec",
+      "2+s"
+     ]
+    ]
+   ],
+   "is_valid": false,
+   "canon": [
+    [
+     "--split",
+     "1"
+    ],
+    [
+     "--tlsrec",
+     "1+s"
+    ],
+    [
+     "--tlsrec",
+     "2+s"
+    ]
+   ],
+   "canon_fmt": "--split 1 --tlsrec 1+s --tlsrec 2+s"
+  }
+ ],
+ "shlex_quote": [
+  {
+   "input": "",
+   "quoted": "''"
+  },
+  {
+   "input": "abc",
+   "quoted": "abc"
+  },
+  {
+   "input": "1+s",
+   "quoted": "1+s"
+  },
+  {
+   "input": "-5+se",
+   "quoted": "-5+se"
+  },
+  {
+   "input": "google.com",
+   "quoted": "google.com"
+  },
+  {
+   "input": "a b",
+   "quoted": "'a b'"
+  },
+  {
+   "input": "it's",
+   "quoted": "'it'\"'\"'s'"
+  },
+  {
+   "input": "Привет",
+   "quoted": "'Привет'"
+  },
+  {
+   "input": "a=b,c:d/e-f_g@h%i+j",
+   "quoted": "a=b,c:d/e-f_g@h%i+j"
+  },
+  {
+   "input": "a\"b",
+   "quoted": "'a\"b'"
+  },
+  {
+   "input": "a\\b",
+   "quoted": "'a\\b'"
+  },
+  {
+   "input": "$HOME",
+   "quoted": "'$HOME'"
+  },
+  {
+   "input": "a*b",
+   "quoted": "'a*b'"
+  }
+ ],
  "constants": {
   "MAX_OPTS_strict": 16,
   "MAX_OPTS_why": 48,

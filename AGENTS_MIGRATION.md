@@ -171,7 +171,7 @@ go test ./core/... -run Golden  # сверка с golden-файлами
 |---|---|---|---|
 | 0 | Подготовка, golden, CI | ждёт проверки владельцем | golden, ADR и CI-файл готовы; локально go vet/test и Python-тесты зелёные; нужен push для проверки CI на GitHub |
 | S | Разведка Android | не начат | отчёт: `docs/android-spike.md` |
-| 1 | `strategy` | не начат | |
+| 1 | `strategy` | готов | `core/strategy`: golden `strategy.json` и перенесённые тесты зелёные; тесты генератора (`base_options`/`mutate`/`presets`/`chains`) — на этапе 2 |
 | 2 | `gen` | не начат | |
 | 3 | `check` | не начат | |
 | 4 | `engine` | не начат | |
