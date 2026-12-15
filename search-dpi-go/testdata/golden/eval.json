@@ -1,0 +1,647 @@
+{
+ "aggregate": [
+  {
+   "name": "mixed",
+   "stage": "full",
+   "strategy": [
+    [
+     "--tlsrec",
+     "1+s"
+    ]
+   ],
+   "rows": [
+    {
+     "group": "youtube",
+     "host": "a.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 100.0,
+     "status": 200
+    },
+    {
+     "group": "youtube",
+     "host": "b.test",
+     "port": 443,
+     "ok": false,
+     "reason": "timeout",
+     "stage": "tls",
+     "ms": 6000.0,
+     "status": null
+    },
+    {
+     "group": "discord",
+     "host": "c.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 300.0,
+     "status": 200
+    },
+    {
+     "group": "discord",
+     "host": "d.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 200.0,
+     "status": 200
+    },
+    {
+     "group": "youtube",
+     "host": "a.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 120.0,
+     "status": 200
+    }
+   ],
+   "expected": {
+    "strategy": [
+     [
+      "--tlsrec",
+      "1+s"
+     ]
+    ],
+    "stage": "full",
+    "ok": 4,
+    "total": 5,
+    "coverage": 0.8,
+    "majority_services": 2,
+    "by_group": [
+     [
+      "youtube",
+      [
+       2,
+       3
+      ]
+     ],
+     [
+      "discord",
+      [
+       2,
+       2
+      ]
+     ]
+    ],
+    "median_ms": 160.0,
+    "stability": 1.0,
+    "reasons": [
+     [
+      "timeout@tls",
+      1
+     ]
+    ],
+    "error": null,
+    "key": [
+     -2,
+     -0.8,
+     -1.0,
+     1,
+     160.0
+    ],
+    "json": {
+     "args": "--tlsrec 1+s",
+     "options": [
+      [
+       "--tlsrec",
+       "1+s"
+      ]
+     ],
+     "stage": "full",
+     "ok": 4,
+     "total": 5,
+     "coverage": 0.8,
+     "by_group": {
+      "youtube": [
+       2,
+       3
+      ],
+      "discord": [
+       2,
+       2
+      ]
+     },
+     "majority_services": 2,
+     "median_ms": 160.0,
+     "stability": 1.0,
+     "reasons": {
+      "timeout@tls": 1
+     },
+     "error": null
+    }
+   },
+   "is_majority": {
+    "youtube": true,
+    "discord": true,
+    "googlevideo": false,
+    "missing": false
+   },
+   "group_cov": {
+    "youtube": 0.6666666666666666,
+    "discord": 1.0,
+    "googlevideo": 0.0,
+    "missing": 0.0
+   }
+  },
+  {
+   "name": "half_not_majority",
+   "stage": "screen",
+   "strategy": [
+    [
+     "--disorder",
+     "1"
+    ]
+   ],
+   "rows": [
+    {
+     "group": "googlevideo",
+     "host": "g1.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 50.0,
+     "status": 200
+    },
+    {
+     "group": "googlevideo",
+     "host": "g2.test",
+     "port": 443,
+     "ok": false,
+     "reason": "eof",
+     "stage": "tls",
+     "ms": 80.0,
+     "status": null
+    }
+   ],
+   "expected": {
+    "strategy": [
+     [
+      "--disorder",
+      "1"
+     ]
+    ],
+    "stage": "screen",
+    "ok": 1,
+    "total": 2,
+    "coverage": 0.5,
+    "majority_services": 0,
+    "by_group": [
+     [
+      "googlevideo",
+      [
+       1,
+       2
+      ]
+     ]
+    ],
+    "median_ms": 50.0,
+    "stability": 1.0,
+    "reasons": [
+     [
+      "eof@tls",
+      1
+     ]
+    ],
+    "error": null,
+    "key": [
+     0,
+     -0.5,
+     -1.0,
+     1,
+     50.0
+    ],
+    "json": {
+     "args": "--disorder 1",
+     "options": [
+      [
+       "--disorder",
+       "1"
+      ]
+     ],
+     "stage": "screen",
+     "ok": 1,
+     "total": 2,
+     "coverage": 0.5,
+     "by_group": {
+      "googlevideo": [
+       1,
+       2
+      ]
+     },
+     "majority_services": 0,
+     "median_ms": 50.0,
+     "stability": 1.0,
+     "reasons": {
+      "eof@tls": 1
+     },
+     "error": null
+    }
+   },
+   "is_majority": {
+    "youtube": false,
+    "discord": false,
+    "googlevideo": false,
+    "missing": false
+   },
+   "group_cov": {
+    "youtube": 0.0,
+    "discord": 0.0,
+    "googlevideo": 0.5,
+    "missing": 0.0
+   }
+  },
+  {
+   "name": "all_failed",
+   "stage": "screen",
+   "strategy": [
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--ttl",
+     "8"
+    ]
+   ],
+   "rows": [
+    {
+     "group": "youtube",
+     "host": "a.test",
+     "port": 443,
+     "ok": false,
+     "reason": "reset",
+     "stage": "tls",
+     "ms": 20.0,
+     "status": null
+    },
+    {
+     "group": "discord",
+     "host": "c.test",
+     "port": 443,
+     "ok": false,
+     "reason": "tls_cert",
+     "stage": "tls",
+     "ms": 30.0,
+     "status": null
+    }
+   ],
+   "expected": {
+    "strategy": [
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--ttl",
+      "8"
+     ]
+    ],
+    "stage": "screen",
+    "ok": 0,
+    "total": 2,
+    "coverage": 0.0,
+    "majority_services": 0,
+    "by_group": [
+     [
+      "youtube",
+      [
+       0,
+       1
+      ]
+     ],
+     [
+      "discord",
+      [
+       0,
+       1
+      ]
+     ]
+    ],
+    "median_ms": null,
+    "stability": 0.0,
+    "reasons": [
+     [
+      "reset@tls",
+      1
+     ],
+     [
+      "tls_cert@tls",
+      1
+     ]
+    ],
+    "error": null,
+    "key": [
+     0,
+     -0.0,
+     -0.0,
+     2,
+     "inf"
+    ],
+    "json": {
+     "args": "--fake -1 --ttl 8",
+     "options": [
+      [
+       "--fake",
+       "-1"
+      ],
+      [
+       "--ttl",
+       "8"
+      ]
+     ],
+     "stage": "screen",
+     "ok": 0,
+     "total": 2,
+     "coverage": 0.0,
+     "by_group": {
+      "youtube": [
+       0,
+       1
+      ],
+      "discord": [
+       0,
+       1
+      ]
+     },
+     "majority_services": 0,
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": {
+      "reset@tls": 1,
+      "tls_cert@tls": 1
+     },
+     "error": null
+    }
+   },
+   "is_majority": {
+    "youtube": false,
+    "discord": false,
+    "googlevideo": false,
+    "missing": false
+   },
+   "group_cov": {
+    "youtube": 0.0,
+    "discord": 0.0,
+    "googlevideo": 0.0,
+    "missing": 0.0
+   }
+  },
+  {
+   "name": "empty",
+   "stage": "full",
+   "strategy": [
+    [
+     "--split",
+     "1"
+    ]
+   ],
+   "rows": [],
+   "expected": {
+    "strategy": [
+     [
+      "--split",
+      "1"
+     ]
+    ],
+    "stage": "full",
+    "ok": 0,
+    "total": 0,
+    "coverage": 0.0,
+    "majority_services": 0,
+    "by_group": [],
+    "median_ms": null,
+    "stability": 0.0,
+    "reasons": [],
+    "error": null,
+    "key": [
+     0,
+     -0.0,
+     -0.0,
+     1,
+     "inf"
+    ],
+    "json": {
+     "args": "--split 1",
+     "options": [
+      [
+       "--split",
+       "1"
+      ]
+     ],
+     "stage": "full",
+     "ok": 0,
+     "total": 0,
+     "coverage": 0.0,
+     "by_group": {},
+     "majority_services": 0,
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": {},
+     "error": null
+    }
+   },
+   "is_majority": {
+    "youtube": false,
+    "discord": false,
+    "googlevideo": false,
+    "missing": false
+   },
+   "group_cov": {
+    "youtube": 0.0,
+    "discord": 0.0,
+    "googlevideo": 0.0,
+    "missing": 0.0
+   }
+  },
+  {
+   "name": "even_median_and_repeats",
+   "stage": "full",
+   "strategy": [
+    [
+     "--tlsrec",
+     "1+s"
+    ],
+    [
+     "--fake",
+     "-1"
+    ],
+    [
+     "--fake-sni",
+     "google.com"
+    ]
+   ],
+   "rows": [
+    {
+     "group": "youtube",
+     "host": "a.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 100.0,
+     "status": 200
+    },
+    {
+     "group": "youtube",
+     "host": "a.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 140.0,
+     "status": 200
+    },
+    {
+     "group": "youtube",
+     "host": "b.test",
+     "port": 443,
+     "ok": false,
+     "reason": "short_read",
+     "stage": "body",
+     "ms": 90.0,
+     "status": 200
+    },
+    {
+     "group": "youtube",
+     "host": "b.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 500.0,
+     "status": 200
+    },
+    {
+     "group": "discord",
+     "host": "c.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 120.0,
+     "status": 200
+    },
+    {
+     "group": "discord",
+     "host": "c.test",
+     "port": 443,
+     "ok": true,
+     "reason": "ok",
+     "stage": "http",
+     "ms": 160.0,
+     "status": 200
+    }
+   ],
+   "expected": {
+    "strategy": [
+     [
+      "--tlsrec",
+      "1+s"
+     ],
+     [
+      "--fake",
+      "-1"
+     ],
+     [
+      "--fake-sni",
+      "google.com"
+     ]
+    ],
+    "stage": "full",
+    "ok": 5,
+    "total": 6,
+    "coverage": 0.8333333333333334,
+    "majority_services": 2,
+    "by_group": [
+     [
+      "youtube",
+      [
+       3,
+       4
+      ]
+     ],
+     [
+      "discord",
+      [
+       2,
+       2
+      ]
+     ]
+    ],
+    "median_ms": 140.0,
+    "stability": 0.6666666666666666,
+    "reasons": [
+     [
+      "short_read@body",
+      1
+     ]
+    ],
+    "error": null,
+    "key": [
+     -2,
+     -0.833333,
+     -0.666667,
+     3,
+     140.0
+    ],
+    "json": {
+     "args": "--tlsrec 1+s --fake -1 --fake-sni google.com",
+     "options": [
+      [
+       "--tlsrec",
+       "1+s"
+      ],
+      [
+       "--fake",
+       "-1"
+      ],
+      [
+       "--fake-sni",
+       "google.com"
+      ]
+     ],
+     "stage": "full",
+     "ok": 5,
+     "total": 6,
+     "coverage": 0.8333,
+     "by_group": {
+      "youtube": [
+       3,
+       4
+      ],
+      "discord": [
+       2,
+       2
+      ]
+     },
+     "majority_services": 2,
+     "median_ms": 140.0,
+     "stability": 0.6667,
+     "reasons": {
+      "short_read@body": 1
+     },
+     "error": null
+    }
+   },
+   "is_majority": {
+    "youtube": true,
+    "discord": true,
+    "googlevideo": false,
+    "missing": false
+   },
+   "group_cov": {
+    "youtube": 0.75,
+    "discord": 1.0,
+    "googlevideo": 0.0,
+    "missing": 0.0
+   }
+  }
+ ]
+}
