@@ -206,7 +206,7 @@
 - Что обнаружено: локальная доводка меняет позицию на ±1/±2 и TTL на ±1/±2, не допускает позицию `0`; `mutations` дополнительно добавляет элементы `FALLBACK_POOL`, но у стратегий с `--auto` порядок групп не переставляется.
 - Где в Python: `dpi_tuner.py:mutate_option`, `mutations`, `canon`.
 - Что сделано в Go: `core/gen/gen.go` — `MutateOption`, `Mutations`, `optionFromTokens`; golden `mutate_option` (все входы) и `mutations` в двух видах: `outputs` — сырой Python, `outputs_normalized` — приведённый к раздельной модели Go.
-- Отличие от Python: для слитных fake+ttl Python `canon` оставляет ttl внутри fake, Go после `Clean` ставит `--ttl` после `tlsrec` (ADR-1). Поэтому golden дополнен `outputs_normalized` (`sl.clean` + `d.canon`), Go сверяется с ним; это не молчаливое расхождение, а следствие ADR-1.
+- Отличие от Python: для слитных fake+ttl Python `canon` оставляет ttl внутри fake, Go после `Clean` ставит `--ttl` после `tlsrec` (ADR-1). Поэтому golden дополнен `outputs_normalized` (`sl.clean` + `d.canon`), Go сверяется с ним; это не молчаливое расхождение, а следствие ADR-1. Ещё одно следствие: `FallbackPool` в Go — это `[]Strategy`, и `Mutations` пропускает кандидата, если в стратегии уже есть **все** его параметры (`containsAllOptions`), тогда как Python проверял слитную опцию целиком; на входах без fake+ttl поведение совпадает, на уже содержащих fake и ttl Go не добавляет дубль.
 - Нужно проверить владельцу: нет.
 
 ### 2026-12-16 — этап 2.4–2.6 — операторы корпуса, `Caps` и RNG
