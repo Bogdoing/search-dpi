@@ -163,13 +163,13 @@ search-dpi/
 
 ## Этап 2. Пакет `gen`: генератор кандидатов (M)
 
-- [ ] 2.1. Константы и наборы: `SPLIT_POS`, `FAKE_POS`, `FAKE_TTL`, `TLSREC_POS`, `FAKE_MODS`, `CHAIN_POS`, `PRESETS`, `FALLBACK_POOL`, `EXTRA_OPTIONS`, `AUTO_TRIGGERS`, `AUTO_TIMEOUT`.
-- [ ] 2.2. `BaseOptions(caps)`, `Chains()`, `Presets(caps)` (пресетам с `--auto` добавляется `-T 1`).
-- [ ] 2.3. `MutateOption` (позиция ±1/±2, TTL ±1/±2, без нулевой позиции) и `Mutations` (запрет перестановки у стратегий с `--auto`).
-- [ ] 2.4. **Возможности платформы** вместо `md5sig_supported()`: структура `Caps` (`MD5Sig bool` и т. д.), передаётся в генератор параметром. Без проверки `runtime.GOOS` внутри `core/` (на Android `GOOS=android`, а возможности зависят ещё и от root).
-- [ ] 2.5. Операторы корпуса: `Vocab`, `Mutate`, `Crossover`, `RandomStrategy`, `RandomGroup`, `Ladders`, `SimplifyCandidates`, `Neighbors`, `JitterPos`, `InsertSorted` и все `_op_*`.
-- [ ] 2.6. RNG: источник передаётся в функции явно (`*rand.Rand`), глобального генератора нет (ADR-6).
-- [ ] 2.7. Тесты:
+- [x] 2.1. Константы и наборы: `SPLIT_POS`, `FAKE_POS`, `FAKE_TTL`, `TLSREC_POS`, `FAKE_MODS`, `CHAIN_POS`, `PRESETS`, `FALLBACK_POOL`, `EXTRA_OPTIONS`, `AUTO_TRIGGERS`, `AUTO_TIMEOUT`.
+- [x] 2.2. `BaseOptions(caps)`, `Chains()`, `Presets(caps)` (пресетам с `--auto` добавляется `-T 1`).
+- [x] 2.3. `MutateOption` (позиция ±1/±2, TTL ±1/±2, без нулевой позиции) и `Mutations` (запрет перестановки у стратегий с `--auto`).
+- [x] 2.4. **Возможности платформы** вместо `md5sig_supported()`: структура `Caps` (`MD5Sig bool` и т. д.), передаётся в генератор параметром. Без проверки `runtime.GOOS` внутри `core/` (на Android `GOOS=android`, а возможности зависят ещё и от root).
+- [x] 2.5. Операторы корпуса: `Vocab`, `Mutate`, `Crossover`, `RandomStrategy`, `RandomGroup`, `Ladders`, `SimplifyCandidates`, `Neighbors`, `JitterPos`, `InsertSorted` и все `_op_*`.
+- [x] 2.6. RNG: источник передаётся в функции явно (`*rand.Rand`), глобального генератора нет (ADR-6).
+- [x] 2.7. Тесты:
   - golden-сверка детерминированных частей (`BaseOptions`, `Chains`, `Presets`, `SimplifyCandidates`, `Ladders` на фиксированных кирпичах);
   - перенос `OperatorTests` с проверкой свойств, а не конкретных значений: результат валиден, отличается от исходного, воспроизводим при одном сиде, нет «осиротевших» модификаторов, `-0` без привязки не появляется;
   - `Chains()` содержит стратегии длиной ≥10 и все они проходят `ValidStrict`;

@@ -192,3 +192,36 @@
 - Что сделано в Go: `core/strategy/strategy_test.go`, `golden_test.go`; генератор golden дополнен `validity`/`shlex_quote` и исправлена запись `corpus.good` как списка параметров (ранее ошибочно плоский список), golden перегенерирован и воспроизводим побайтно; `go test ./core/strategy -run Golden` и все `go test ./...` зелёные, `go vet ./...`, `gofmt -l .` пусто, Python `python -m unittest -v` — 95 тестов, 5 skipped.
 - Отличие от Python: golden `strategy.json` расширен; случайные операторы по-прежнему без golden (ADR-6); `corpus.good` хранит полный список параметров.
 - Нужно проверить владельцу: при желании — прогнать CI на GitHub после push; следующий этап — 2 (`gen`), включая оставшиеся golden `gen.json`/`operators.json` и тесты генератора.
+
+### 2026-12-16 — этап 2.1–2.2 — константы, `BaseOptions`, `Chains`, `Presets`
+
+- Что обнаружено: генератор `dpi_tuner.py` строит базовые одиночные приёмы, длинные цепочки split/disorder и пресеты из документации; `md5sig_supported()` зависит от платформы, а пресетам с `--auto` нужен `-T 1`, иначе фолбэк не срабатывает.
+- Где в Python: `dpi_tuner.py:SPLIT_POS`, `FAKE_POS`, `FAKE_TTL`, `TLSREC_POS`, `CHAIN_POS`, `PRESETS`, `FALLBACK_POOL`, `EXTRA_OPTIONS`, `AUTO_TRIGGERS`, `AUTO_TIMEOUT`, `base_options`, `chains`, `presets`.
+- Что сделано в Go: `core/gen/gen.go` — `Caps{MD5Sig}`, экспортированные константы/наборы, `BaseOptions(caps)`, `Chains()`, `Presets(caps)`; `FallbackPool` и `FakeModOptions` хранятся в раздельной модели (ADR-1). Golden `gen.json` сверяет `caps_false`/`caps_true` и 29 цепочек.
+- Отличие от Python: `Caps` передаётся снаружи, `runtime.GOOS` в `core/` нет; `--fake -1 --ttl 8` в `FallbackPool` — две `Option`, поэтому в normalized-golden это два параметра.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-16 — этап 2.3 — `MutateOption` и `Mutations`
+
+- Что обнаружено: локальная доводка меняет позицию на ±1/±2 и TTL на ±1/±2, не допускает позицию `0`; `mutations` дополнительно добавляет элементы `FALLBACK_POOL`, но у стратегий с `--auto` порядок групп не переставляется.
+- Где в Python: `dpi_tuner.py:mutate_option`, `mutations`, `canon`.
+- Что сделано в Go: `core/gen/gen.go` — `MutateOption`, `Mutations`, `optionFromTokens`; golden `mutate_option` (все входы) и `mutations` в двух видах: `outputs` — сырой Python, `outputs_normalized` — приведённый к раздельной модели Go.
+- Отличие от Python: для слитных fake+ttl Python `canon` оставляет ttl внутри fake, Go после `Clean` ставит `--ttl` после `tlsrec` (ADR-1). Поэтому golden дополнен `outputs_normalized` (`sl.clean` + `d.canon`), Go сверяется с ним; это не молчаливое расхождение, а следствие ADR-1.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-16 — этап 2.4–2.6 — операторы корпуса, `Caps` и RNG
+
+- Что обнаружено: операторы `strategy_lang` работают на изменяемых группах, учатся на корпусе и используют `random.Random`; глобального состояния нет, но Python-последовательности RNG в Go не воспроизводятся.
+- Где в Python: `strategy_lang.py:Vocab`, `mutate`, `crossover`, `random_strategy`, `random_group`, `ladders`, `simplify_candidates`, `neighbors`, `jitter_pos`, `_insert_sorted`, все `_op_*`, `DEFAULT_POS/MODS/TRIGGERS`, `FLAGSETS`.
+- Что сделано в Go: `core/gen/operators.go` — `Counter`, `Vocab`, `NewVocab`, `JitterPos`, `InsertSorted`, `Mutate`, `Crossover`, `RandomGroup`, `RandomStrategy`, `Ladders`, `SimplifyCandidates`, `Neighbors`; все случайные функции принимают `*rand.Rand`, порядок срезов/`sort.SliceStable` сохранён.
+- Отличие от Python: последовательности `math/rand` не совпадают с `random.Random` (ADR-6), поэтому случайные операторы проверяются свойствами, а не golden; `Neighbors` принимает `limit` явно.
+- Нужно проверить владельцу: нет.
+
+### 2026-12-16 — этап 2.7 — тесты генератора
+
+- Что обнаружено: детерминированные части генератора и операторов можно сверить с Python побайтно; случайные операторы нужно проверять на свойствах.
+- Где в Python: `test_strategy_lang.py:OperatorTests`, `test_dpi_tuner.py:StrategyTests`, `dump_golden.py`.
+- Что сделано в Go: `core/gen/golden_test.go` — golden `gen.json` (`BaseOptions`, `Chains`, `Presets`, `mutate_option`, `mutations_normalized`) и `operators.json` (`SimplifyCandidates`, `Ladders` на фиксированных кирпичах, `Neighbors` после стабильной сортировки); `core/gen/operators_test.go` — свойства `Mutate` (валидность, отличие, детерминизм, отсутствие осиротевших модификаторов), `JitterPos` (нет `0` без привязки), `Crossover` (валидность, триггеры), `RandomStrategy`, `Ladders` (уникальность, ≥2 групп, `-T 1`), `SimplifyCandidates`, `Neighbors`, `Chains` (≥10 параметров и `ValidStrict`), `Caps.MD5Sig=false` без `--md5sig`, пресеты с `--auto` всегда с `-T`.
+- Отличие от Python: golden `gen.json` получил `mutations.outputs_normalized`; сырой `outputs` оставлен для истории.
+- Нужно проверить владельцу: нет.
+

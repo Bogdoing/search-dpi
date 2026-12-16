@@ -242,6 +242,31 @@ def _with_md5sig(flag: bool, fn):
         d.md5sig_supported = old
 
 
+def go_mutations(s, pool) -> list:
+    """Повторяет Go Mutations на раздельной модели (ADR-1).
+
+    Python хранит fake+ttl одной опцией, а Go — двумя. Поэтому готовый вывод
+    d.mutations нельзя сравнивать с Go напрямую: слитные опции нужно раскрыть
+    (sl.clean), а добавленные из pool — привести к d.canon, как это делает Go.
+    Выводы локальной доводки (mutate_option) остаются в исходном порядке.
+    """
+    has_other = any(d.kind(o) == "other" for o in s)
+    out = []
+    for i, opt in enumerate(s):
+        for new in d.mutate_option(opt):
+            cleaned = sl.clean(s[:i] + (new,) + s[i + 1:])
+            if cleaned is not None:
+                out.append(cleaned)
+    if not has_other:
+        for opt in pool:
+            if opt in s:
+                continue
+            cleaned = sl.clean(s + (opt,))
+            if cleaned is not None:
+                out.append(d.canon(cleaned))
+    return out
+
+
 def dump_gen() -> None:
     def collect_sets(flag: bool) -> dict:
         base = _with_md5sig(flag, d.base_options)
@@ -287,6 +312,7 @@ def dump_gen() -> None:
             "strategy": raw_s,
             "pool": [opt_json(o) for o in pool],
             "outputs": [strat_json(x) for x in d.mutations(s, pool)],
+            "outputs_normalized": [strat_json(x) for x in go_mutations(s, pool)],
         })
 
     write_json("gen.json", {
