@@ -225,3 +225,27 @@
 - Отличие от Python: golden `gen.json` получил `mutations.outputs_normalized`; сырой `outputs` оставлен для истории.
 - Нужно проверить владельцу: нет.
 
+### 2026-12-21 — этап 3.1–3.2 — `CheckResult` и SOCKS5 с именем хоста
+
+- Что обнаружено: причины отказа — короткие строки (`ok`, `timeout`, `reset`, `eof`, `tls_cert`, `tls_error`, `dns`, `refused`, `bad_http`, `socks`, `short_read`, `oserror`, `aborted`), к ним добавляется этап (`connect`/`socks`/`tls`/`http`/`body`); SOCKS5 CONNECT отправляет домен с `ATYP=3`, ответ разбирается для `ATYP` 1, 3, 4.
+- Где в Python: `dpi_tuner.py:CheckResult`, `SocksError`, `PeerClosed`, `BadResponse`, `_recvn`, `socks5_connect`.
+- Что сделано в Go: `core/check/check.go` — `CheckResult{OK, Reason, Stage, Ms, Status}`, константы `Reason*`/`Stage*`, `socks5Connect` с `ATYP=3` и разбором ответов 1/3/4; `Status == 0` означает «статус не получен» (в Python `None`).
+- Отличие от Python: `host.encode("idna")` переводит Unicode-домен в punycode; в Go без внешних зависимостей хост уходит в SOCKS как есть (UTF-8). Списки целей ASCII, на них разницы нет; не-ASCII домены через SOCKS будут отличаться. Домен длиннее 255 байт в Python роняет `bytes([len(h)])` необработанным исключением, в Go даёт `socks`.
+- Нужно проверить владельцу: есть ли смысл поддерживать не-ASCII домены (сейчас в целях таких нет); проверка на реальной сети — этап 12.
+
+### 2026-12-21 — этап 3.3–3.7 — TLS, ручной HTTP/1.1, ошибки, отмена
+
+- Что обнаружено: TLS проверяется с сертификатом и именем (`ServerName: host`); HTTP/1.1 отправляется вручную (`GET path`, `Connection: close`, `Accept-Encoding: identity`); заголовок ограничен 16384 байтами; тело читается до `min(Content-Length, body_limit)`, `204/304/1xx` — без тела, `chunked` — как неизвестная длина; в Python отмена идёт через событие evaluator'а, в Go — через `context.Context`.
+- Где в Python: `dpi_tuner.py:_read_head`, `_parse_head`, `_read_body`, `check_site`.
+- Что сделано в Go: `Check(ctx, host, port, Options)`; `Options{Proxy, Timeout, BodyLimit, Path, Plaintext, RootCAs, ServerName}`; `readHead`, `parseHead`, `readBody`; `classify` с порядком причин Python; `touch` ставит дедлайн на каждую операцию (как `socket.settimeout`), watcher закрывает соединение при отмене ctx → `aborted`.
+- Отличие от Python: `ctx` в Python — это `ssl.SSLContext`, в Go — контекст отмены. `RootCAs`/`ServerName` добавлены для тестов (свой CA и проверка неверного имени); по умолчанию nil/пусто — системные корни и `ServerName = host`, проверка сертификата и имени не отключается. Коды ошибок сокетов: на Windows `syscall.ECONNRESET`/`ECONNREFUSED` — это APPLICATION_ERROR, а не WSA-коды, поэтому сопоставление вынесено в файлы со сборкой по ОС (`errno_windows.go`/`errno_other.go`, без `runtime.GOOS`); на Windows проверены `WSAECONNRESET` (10054) и `WSAECONNREFUSED` (10061), на Linux — POSIX-коды. Статус ответа: Go требует ASCII-цифры; Python `.isdigit()` принимает и не-ASCII цифры (например, «²»), после чего `int()` падает — в Go такой ответ даёт `bad_http`. Переполнение `Content-Length` при `Atoi` трактуется как `limit` (как `min(int(cl), limit)` в Python).
+- Нужно проверить владельцу: реальную сеть (после этапов 4 и 8); хранилище корней сертификатов на Android (этап S).
+
+### 2026-12-21 — этап 3.8 — тесты `check`
+
+- Что обнаружено: сценарии `CheckSiteTests` переносятся на mock SOCKS5 без TLS; TLS-сценарии в Python не покрыты, для них нужны `httptest`/свой CA.
+- Где в Python: `test_dpi_tuner.py:CheckSiteTests`, `mock_socks`, `drain_request`.
+- Что сделано в Go: `core/check/check_test.go` — `ok`, `short_read`, `bad_http`, `bad_status`, `reset`, `timeout@http`, `eof`, `204`, `chunked`, усечённый `chunked`; проверка `ATYP=3` и точного текста запроса; ошибка SOCKS (`REP=5`) и ответ с `ATYP=3`; прямой plaintext и TLS (`ok`), неизвестный CA, неверное имя, просроченный сертификат, обрыв рукопожатия, отмена ctx (`aborted`), `refused@connect`, таблица `classify`, `parseHead`. `go test ./...` зелёный на Windows 11 (Go 1.24); Linux-бинарник тестов собран через `GOOS=linux` и прогнан в WSL Ubuntu — зелёный; `go vet ./...` зелёный на Windows и при `GOOS=linux`; `gofmt -l .` пусто в LF-копии дерева (в рабочем дереве Windows с `core.autocrlf=true` `gofmt` ругается на CRLF уже отслеживаемых файлов, не на новые).
+- Отличие от Python: тесты TLS добавлены; Windows и Linux проверены локально, CI на GitHub — после push.
+- Нужно проверить владельцу: реальная сеть (этап 12), системные корни на Android (этап S).
+

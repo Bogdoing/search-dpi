@@ -181,22 +181,22 @@ search-dpi/
 
 ## Этап 3. Пакет `check`: проверка сайта (M)
 
-- [ ] 3.1. `CheckResult` (`OK`, `Reason`, `Stage`, `Ms`, `Status`) и тот же набор причин: `ok`, `timeout`, `reset`, `eof`, `tls_cert`, `tls_error`, `dns`, `refused`, `bad_http`, `socks`, `short_read`, `oserror`, `aborted`. Строки причин не менять: на них завязаны `report.csv` и логика `pick_search_targets`.
-- [ ] 3.2. SOCKS5 CONNECT **с именем хоста** (`ATYP=3`): DNS разрешает прокси, как на телефоне. Ответы с `ATYP` 1, 3, 4. Не использовать `golang.org/x/net/proxy`, свой разбор проще и точнее соответствует тесту.
-- [ ] 3.3. TLS с проверкой сертификата и имени (`tls.Config{ServerName: host}`), без отключения проверки.
+- [x] 3.1. `CheckResult` (`OK`, `Reason`, `Stage`, `Ms`, `Status`) и тот же набор причин: `ok`, `timeout`, `reset`, `eof`, `tls_cert`, `tls_error`, `dns`, `refused`, `bad_http`, `socks`, `short_read`, `oserror`, `aborted`. Строки причин не менять: на них завязаны `report.csv` и логика `pick_search_targets`.
+- [x] 3.2. SOCKS5 CONNECT **с именем хоста** (`ATYP=3`): DNS разрешает прокси, как на телефоне. Ответы с `ATYP` 1, 3, 4. Не использовать `golang.org/x/net/proxy`, свой разбор проще и точнее соответствует тесту.
+- [x] 3.3. TLS с проверкой сертификата и имени (`tls.Config{ServerName: host}`), без отключения проверки.
   - Учесть, что хранилище корневых сертификатов на разных платформах разное (в `AGENTS.md` описан случай, когда в хранилище Windows нет корня SSL.com). Для Android Go использует системные корни, это нужно проверить в этапе S.
   - Не добавлять собственный набор корней молча: если понадобится, это отдельное осознанное решение.
-- [ ] 3.4. HTTP/1.1 вручную: `GET path`, `Connection: close`, `Accept-Encoding: identity`, разбор заголовка ответа (статус 100–599), чтение тела до `min(Content-Length, body_limit)`, обработка `chunked`, `204/304/1xx` без тела, `short_read`.
-- [ ] 3.5. Сопоставление ошибок Go с причинами:
+- [x] 3.4. HTTP/1.1 вручную: `GET path`, `Connection: close`, `Accept-Encoding: identity`, разбор заголовка ответа (статус 100–599), чтение тела до `min(Content-Length, body_limit)`, обработка `chunked`, `204/304/1xx` без тела, `short_read`.
+- [x] 3.5. Сопоставление ошибок Go с причинами:
   - `net.Error` с `Timeout()` → `timeout`;
   - `ECONNRESET`, `EPIPE`, `ECONNABORTED` → `reset` (на Windows коды другие, проверить обе платформы);
   - `io.EOF` до ответа → `eof`;
   - `x509.UnknownAuthorityError`, `HostnameError`, `CertificateInvalidError` → `tls_cert`;
   - остальные ошибки TLS → `tls_error`;
   - ошибка DNS → `dns`; `ECONNREFUSED` → `refused`.
-- [ ] 3.6. Прямой режим (`proxy=nil`) для `baseline`/`diagnose` и режим без TLS для тестов.
-- [ ] 3.7. Отмена через `context.Context` вместо `threading.Event` (`aborted`).
-- [ ] 3.8. Тесты: перенос `CheckSiteTests` на mock-SOCKS5 (`ok`, `short_read`, `bad_http`, `reset`, `timeout@http`, `eof`, `204`), плюс TLS-тесты на `httptest.NewTLSServer` (то, что в Python не покрывалось): неверное имя, просроченный и самоподписанный сертификат, обрыв посреди рукопожатия.
+- [x] 3.6. Прямой режим (`proxy=nil`) для `baseline`/`diagnose` и режим без TLS для тестов.
+- [x] 3.7. Отмена через `context.Context` вместо `threading.Event` (`aborted`).
+- [x] 3.8. Тесты: перенос `CheckSiteTests` на mock-SOCKS5 (`ok`, `short_read`, `bad_http`, `reset`, `timeout@http`, `eof`, `204`), плюс TLS-тесты на `httptest.NewTLSServer` (то, что в Python не покрывалось): неверное имя, просроченный и самоподписанный сертификат, обрыв посреди рукопожатия.
 
 **Готово, когда:** все сценарии из Python-тестов дают те же `reason@stage`, а новые TLS-сценарии покрыты.
 
