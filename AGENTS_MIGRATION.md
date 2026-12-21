@@ -174,7 +174,7 @@ go test ./core/... -run Golden  # сверка с golden-файлами
 | 1 | `strategy` | готов | `core/strategy`: golden `strategy.json` и перенесённые тесты зелёные; тесты генератора (`base_options`/`mutate`/`presets`/`chains`) — на этапе 2 |
 | 2 | `gen` | ждёт проверки владельцем | `core/gen`: golden `gen.json`/`operators.json` (детерминированные наборы, лестницы, упрощение, соседи) и свойства случайных операторов; `Caps`, явный `*rand.Rand`; расхождение порядка `--ttl` после `Clean` описано в журнале (следствие ADR-1) |
 | 3 | `check` | готов | `core/check`: `CheckResult` с прежними строками причин и этапов, SOCKS5 CONNECT с `ATYP=3`, TLS с проверкой сертификата и имени, ручной HTTP/1.1, отмена через `context.Context`; тесты на mock SOCKS5 и TLS (`httptest`, свой CA) зелёные на Windows 11 и Linux (WSL); сопоставление WSA/POSIX-кодов вынесено в файлы со сборкой по ОС; реальная сеть не проверялась (этапы 4, 8, 12) |
-| 4 | `engine` | не начат | |
+| 4 | `engine` | готов | `core/engine`: `ProcessLauncher`/`ExecLauncher`, `Engine` (проверка порта, готовность, stderr-хвост, `Terminate`→`Kill`, отмена ctx), `Group`, `PortPool` (FIFO фиксированный и динамический), `Probe`; `internal/fakeciadpi` через `TestMain`; тесты `Engine` и сквозной `Engine + check` через фальшивый прокси зелёные на Windows 11 и Linux (WSL). `EndToEndTests` (`RealEvaluator + Searcher`) перенесён в 5.14. `Probe` и старт/стоп сверены с настоящим `ciadpi` локально (Windows и Linux, без сети); реальная сеть — этапы 8/12 |
 | 5 | `eval` + `search` | не начат | |
 | 6 | корпусный поиск | не начат | |
 | 7 | `targets` + `export` | не начат | |

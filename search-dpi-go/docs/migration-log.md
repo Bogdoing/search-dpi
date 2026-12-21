@@ -249,3 +249,35 @@
 - Отличие от Python: тесты TLS добавлены; Windows и Linux проверены локально, CI на GitHub — после push.
 - Нужно проверить владельцу: реальная сеть (этап 12), системные корни на Android (этап S).
 
+### 2026-12-21 — этап 4.1–4.2 — `ProcessLauncher` и `Engine`
+
+- Что обнаружено: Python `Engine` — контекстный менеджер: проверяет порт подключением с таймаутом 0.2 с (успех = занят), пишет stderr во временный файл, ждёт готовность опросом порта до 3 с с паузой 0.05 с, при падении отдаёт последние 300 символов stderr, останавливает `terminate()`, ждёт 2 с, затем `kill()`. `Popen.terminate()` на Windows и так вызывает TerminateProcess.
+- Где в Python: `dpi_tuner.py:Engine`, `EngineError`.
+- Что сделано в Go: `core/engine/launcher.go`, `tail.go`, `terminate_unix.go`, `terminate_windows.go`, `engine.go`: `LaunchSpec`, `ProcessLauncher`, `Process`, `ExecLauncher{Env}`, `Engine{Launcher, Binary, Port, Args, IP, ReadyTimeout, StopTimeout}`, `Start(ctx)`, идемпотентный `Close()`, `EngineError`. Тексты ошибок как в Python. Отмена `ctx` во время старта останавливает процесс и возвращает `ctx.Err()`; после готовности watcher вызывает `Close()`.
+- Отличие от Python: stderr хранится в памяти (хвост 64 КиБ, последние 300 символов, невалидный UTF-8 заменяется на U+FFFD) вместо временного файла; `Engine` одноразовый; на Windows `Terminate` = `Kill` (как `Popen.terminate`), на Unix — SIGTERM; различия ОС в файлах со сборкой, без `runtime.GOOS`. Отмена через `ctx` — новое поведение (в Python `KeyboardInterrupt` ловит evaluator).
+- Нужно проверить владельцу: реальная сеть на этапах 8/12; Android-лаунчер на этапе S.
+
+### 2026-12-21 — этап 4.3–4.4 — пул портов и зачистка процессов
+
+- Что обнаружено: Python `RealEvaluator` раздаёт `port_base + i` через `queue.Queue` (FIFO); на телефоне фиксированный порт 21080 может конфликтовать с другими приложениями и самим ByeByeDPI.
+- Где в Python: `dpi_tuner.py:RealEvaluator.__init__`, `_eval_one`, `evaluate_full`.
+- Что сделано в Go: `core/engine/pool.go` — `PortPool`, `PoolOptions{Count, Base, Dynamic}`, `NewPortPool`, `Acquire(ctx)`, `Release`, `Close`, `FreePort`; `core/engine/group.go` — `Group.Start(ctx, *Engine)`, `CloseAll` (параллельно, идемпотентно, запрещает новые запуски). Фиксированный режим повторяет FIFO `Base..Base+Count-1`; динамический берёт `net.Listen("tcp", "127.0.0.1:0")`, закрывает слушатель и хранит выданные порты, чтобы два `Acquire` не получили один порт до привязки ciadpi.
+- Отличие от Python: пул явный, режим выбирает вызывающий (ПК — фиксированный для совместимости с `port_base`, телефон — `Dynamic: true`); `Group` — новый тип. Зачистка при панике требует `defer group.CloseAll()` в том же goroutine; отмена `ctx` закрывает движки watcher'ом. Занятость конкретного порта по-прежнему проверяет `Engine.Start`; если порт заняли между `FreePort` и запуском, будет `EngineError` — повтор в evaluator на этапе 5.
+- Нужно проверить владельцу: на Android (этапы S/11) выбрать `Dynamic: true` и проверить конфликты; сейчас проверено тестами на Windows и Linux.
+
+### 2026-12-21 — этап 4.5–4.6 — фальшивый `ciadpi` и `Probe`
+
+- Что обнаружено: Python-тесты `EngineTests`/`EndToEndTests` используют shebang-скрипты и пропускаются на Windows; `md5sig_supported()` — жёсткая проверка `sys.platform.startswith("linux")`. Настоящий `ciadpi` на `--md5sig --help` даёт код 0 на Linux-сборке и ошибку `unknown option -- md5sig` на Windows-сборке; `--disorder 1 --help` — код 0 на обеих.
+- Где в Python: `test_dpi_tuner.py:FAKE_BIN`, `FAKE_PROXY`, `EngineTests`, `EndToEndTests`; `dpi_tuner.py:md5sig_supported`.
+- Что сделано в Go: `internal/fakeciadpi` — проверка `DPI_FAKE_CIADPI` в `TestMain` (режимы `engine` и `proxy`, переменные `DPI_FAKE_HTTP_PORT`, `DPI_FAKE_REJECT`), без shebang; `core/engine/probe.go` — `Probe(ctx, launcher, binary, flags...)`: запускает `binary <flags...> --help`, ждёт завершения (таймаут 3 с, если у `ctx` нет дедлайна), возвращает `true` только при коде 0; при отмене/таймауте процесс останавливается. `Probe` не зависит от платформы; `Caps` заполняет вызывающий (этап 5/CLI).
+- Отличие от Python: `Probe` — новая функция вместо `md5sig_supported()`; `internal/fakeciadpi` — тестовый пакет вне списка `core/` (в production не импортируется); фальшивый прокси в тестах перезапускает тестовый бинарник через `TestMain` и `os.Executable()`, поэтому работает на Windows.
+- Нужно проверить владельцу: реальные сборки `ciadpi` на Android (этап S.5) для набора `Caps`; локально `Probe` сверен с настоящими `byedpi-win/ciadpi.exe` и `byedpi/ciadpi` (WSL) на `--disorder 1`/`--md5sig`/`--nope`.
+
+### 2026-12-21 — этап 4.7 — тесты `engine` и перенос `EndToEndTests`
+
+- Что обнаружено: `EngineTests` проверяют старт/остановку, неверные аргументы (`unknown option`), занятый порт, отсутствие бинарника; `EndToEndTests` требуют `RealEvaluator` и `Searcher` (этап 5), поэтому в этапе 4 их нет.
+- Где в Python: `test_dpi_tuner.py:EngineTests`, `EndToEndTests`.
+- Что сделано в Go: `core/engine/engine_test.go`, `pool_test.go`: 15 тестов + 2 подтеста — старт/стоп, неверные аргументы, занятый порт, отсутствующий бинарник, таймаут готовности, отмена `ctx` (в работе и во время старта), паника с `Group`, `Probe` (включая отказ `--md5sig` и таймаут), `tailBuffer`, фиксированный/динамический пул, `Engine + check` через фальшивый SOCKS5-прокси (с `--disorder` проходит, без него нет). `go test ./...` и `go vet ./...` зелёные на Windows 11 (Go 1.27.5); Linux-бинарник тестов `engine` собран через `GOOS=linux` и прогнан в WSL Ubuntu — зелёный; `go vet` для `GOOS=linux` зелёный; `gofmt -l` по новым файлам пусто, полная LF-копия дерева — пусто. Python `python -m unittest -v` — 95 тестов, `OK (skipped=5)`. Дополнительно настоящие `ciadpi` запускались локально (Windows и WSL) через `Engine` на loopback-порту и `Probe` (только `--help`), без сети.
+- Отличие от Python: `EndToEndTests` перенесён в план 5.14 (зависит от `RealEvaluator`/`Searcher`), критерий этапа 4 уточнён; в этапе 4 проверен сквозной `Engine + check` через фальшивый прокси. Тесты работают на Windows, где Python-версия пропускала их.
+- Нужно проверить владельцу: CI на GitHub после push; реальную сеть — этапы 8/12; полный `EndToEndTests` — этап 5.14.
+
