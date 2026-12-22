@@ -1,0 +1,514 @@
+{
+ "cases": [
+  {
+   "name": "files",
+   "scores": [
+    {
+     "strategy": [
+      [
+       "--disorder",
+       "1"
+      ]
+     ],
+     "stage": "full",
+     "ok": 9,
+     "total": 10,
+     "by_group": [
+      [
+       "youtube",
+       [
+        5,
+        5
+       ]
+      ],
+      [
+       "discord",
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "median_ms": 120.0,
+     "stability": 1.0,
+     "reasons": [
+      [
+       "timeout@tls",
+       2
+      ],
+      [
+       "eof@tls",
+       1
+      ],
+      [
+       "reset@tls",
+       1
+      ],
+      [
+       "short_read@body",
+       1
+      ]
+     ],
+     "error": null
+    },
+    {
+     "strategy": [
+      [
+       "--fake",
+       "-1"
+      ],
+      [
+       "--ttl",
+       "8"
+      ]
+     ],
+     "stage": "full",
+     "ok": 5,
+     "total": 10,
+     "by_group": [
+      [
+       "youtube",
+       [
+        0,
+        5
+       ]
+      ],
+      [
+       "discord",
+       [
+        5,
+        5
+       ]
+      ]
+     ],
+     "median_ms": 150.0,
+     "stability": 1.0,
+     "reasons": [
+      [
+       "tls_cert@tls",
+       3
+      ],
+      [
+       "reset@tls",
+       2
+      ]
+     ],
+     "error": "ошибка \"x\""
+    },
+    {
+     "strategy": [
+      [
+       "--split",
+       "2"
+      ]
+     ],
+     "stage": "screen",
+     "ok": 0,
+     "total": 6,
+     "by_group": [],
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": [],
+     "error": null
+    }
+   ],
+   "groups": [
+    "youtube",
+    "discord"
+   ],
+   "top": 15,
+   "files": {
+    "by_group.txt": "youtube\t100%\tработает\t--disorder 1\ndiscord\t100%\tработает\t--fake -1 --ttl 8\n",
+    "combined.txt": "-H:\"{list:youtube}\" --disorder 1 -An -H:\"{list:discord}\" --fake -1 --ttl 8\n",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,cov_youtube,cov_discord,top_failures\n--disorder 1,0.900,9,10,2,1.000,120,1.000,0.800,timeout@tls=2; eof@tls=1; reset@tls=1\n--fake -1 --ttl 8,0.500,5,10,1,1.000,150,0.000,1.000,tls_cert@tls=3; reset@tls=2\n",
+    "report.json": "[\n {\n  \"args\": \"--disorder 1\",\n  \"options\": [\n   [\n    \"--disorder\",\n    \"1\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 9,\n  \"total\": 10,\n  \"coverage\": 0.9,\n  \"by_group\": {\n   \"youtube\": [\n    5,\n    5\n   ],\n   \"discord\": [\n    4,\n    5\n   ]\n  },\n  \"majority_services\": 2,\n  \"median_ms\": 120.0,\n  \"stability\": 1.0,\n  \"reasons\": {\n   \"timeout@tls\": 2,\n   \"eof@tls\": 1,\n   \"reset@tls\": 1,\n   \"short_read@body\": 1\n  },\n  \"error\": null\n },\n {\n  \"args\": \"--fake -1 --ttl 8\",\n  \"options\": [\n   [\n    \"--fake\",\n    \"-1\"\n   ],\n   [\n    \"--ttl\",\n    \"8\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 5,\n  \"total\": 10,\n  \"coverage\": 0.5,\n  \"by_group\": {\n   \"youtube\": [\n    0,\n    5\n   ],\n   \"discord\": [\n    5,\n    5\n   ]\n  },\n  \"majority_services\": 1,\n  \"median_ms\": 150.0,\n  \"stability\": 1.0,\n  \"reasons\": {\n   \"tls_cert@tls\": 3,\n   \"reset@tls\": 2\n  },\n  \"error\": \"ошибка \\\"x\\\"\"\n }\n]",
+    "strategies.txt": "--disorder 1\n--fake -1 --ttl 8\n",
+    "strategies_phone.txt": "-d1 -a1\n-f-1 -t8 -a1\n"
+   },
+   "logged": []
+  },
+  {
+   "name": "phone_legacy",
+   "scores": [
+    {
+     "strategy": [
+      [
+       "--split",
+       "3"
+      ]
+     ],
+     "stage": "full",
+     "ok": 2,
+     "total": 10,
+     "by_group": [],
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": [],
+     "error": null
+    },
+    {
+     "strategy": [
+      [
+       "--fake",
+       "-1",
+       "--ttl",
+       "8"
+      ]
+     ],
+     "stage": "full",
+     "ok": 6,
+     "total": 10,
+     "by_group": [],
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": [],
+     "error": null
+    },
+    {
+     "strategy": [
+      [
+       "-d1"
+      ],
+      [
+       "-a2"
+      ],
+      [
+       "--auto"
+      ],
+      [
+       "s"
+      ],
+      [
+       "--tlsrec"
+      ],
+      [
+       "1+s"
+      ]
+     ],
+     "stage": "full",
+     "ok": 9,
+     "total": 10,
+     "by_group": [],
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": [],
+     "error": null
+    }
+   ],
+   "groups": [],
+   "top": 2,
+   "files": {
+    "by_group.txt": "",
+    "combined.txt": "",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,top_failures\n-d1 -a2 --auto s --tlsrec 1+s,0.900,9,10,0,0.000,,\n--fake -1 --ttl 8,0.600,6,10,0,0.000,,\n--split 3,0.200,2,10,0,0.000,,\n",
+    "report.json": "[\n {\n  \"args\": \"-d1 -a2 --auto s --tlsrec 1+s\",\n  \"options\": [\n   [\n    \"-d1\"\n   ],\n   [\n    \"-a2\"\n   ],\n   [\n    \"--auto\"\n   ],\n   [\n    \"s\"\n   ],\n   [\n    \"--tlsrec\"\n   ],\n   [\n    \"1+s\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 9,\n  \"total\": 10,\n  \"coverage\": 0.9,\n  \"by_group\": {},\n  \"majority_services\": 0,\n  \"median_ms\": null,\n  \"stability\": 0.0,\n  \"reasons\": {},\n  \"error\": null\n },\n {\n  \"args\": \"--fake -1 --ttl 8\",\n  \"options\": [\n   [\n    \"--fake\",\n    \"-1\",\n    \"--ttl\",\n    \"8\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 6,\n  \"total\": 10,\n  \"coverage\": 0.6,\n  \"by_group\": {},\n  \"majority_services\": 0,\n  \"median_ms\": null,\n  \"stability\": 0.0,\n  \"reasons\": {},\n  \"error\": null\n },\n {\n  \"args\": \"--split 3\",\n  \"options\": [\n   [\n    \"--split\",\n    \"3\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 2,\n  \"total\": 10,\n  \"coverage\": 0.2,\n  \"by_group\": {},\n  \"majority_services\": 0,\n  \"median_ms\": null,\n  \"stability\": 0.0,\n  \"reasons\": {},\n  \"error\": null\n }\n]",
+    "strategies.txt": "-d1 -a2 --auto s --tlsrec 1+s\n--fake -1 --ttl 8\n",
+    "strategies_phone.txt": "-d1 -a1 -As -r1+s -a1\n-f-1 -t8 -a1\n"
+   },
+   "logged": []
+  },
+  {
+   "name": "phone_skip",
+   "scores": [
+    {
+     "strategy": [
+      [
+       "--no-udp"
+      ],
+      [
+       "-d1"
+      ]
+     ],
+     "stage": "full",
+     "ok": 1,
+     "total": 1,
+     "by_group": [],
+     "median_ms": null,
+     "stability": 0.0,
+     "reasons": [],
+     "error": null
+    }
+   ],
+   "groups": [],
+   "top": 1,
+   "files": {
+    "by_group.txt": "",
+    "combined.txt": "",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,top_failures\n--no-udp -d1,1.000,1,1,0,0.000,,\n",
+    "report.json": "[\n {\n  \"args\": \"--no-udp -d1\",\n  \"options\": [\n   [\n    \"--no-udp\"\n   ],\n   [\n    \"-d1\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 1,\n  \"total\": 1,\n  \"coverage\": 1.0,\n  \"by_group\": {},\n  \"majority_services\": 0,\n  \"median_ms\": null,\n  \"stability\": 0.0,\n  \"reasons\": {},\n  \"error\": null\n }\n]",
+    "strategies.txt": "--no-udp -d1\n",
+    "strategies_phone.txt": ""
+   },
+   "logged": [
+    "strategies_phone.txt: пропущено (неизвестный ключ --no-udp): --no-udp -d1"
+   ]
+  },
+  {
+   "name": "combined_minority",
+   "scores": [
+    {
+     "strategy": [
+      [
+       "--split",
+       "1"
+      ]
+     ],
+     "stage": "full",
+     "ok": 1,
+     "total": 2,
+     "by_group": [
+      [
+       "discord",
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "median_ms": 100.0,
+     "stability": 1.0,
+     "reasons": [],
+     "error": null
+    }
+   ],
+   "groups": [
+    "discord"
+   ],
+   "top": 5,
+   "files": {
+    "by_group.txt": "discord\t50%\tменьшинство\t--split 1\n",
+    "combined.txt": "",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,cov_discord,top_failures\n--split 1,0.500,1,2,0,1.000,100,0.500,\n",
+    "report.json": "[\n {\n  \"args\": \"--split 1\",\n  \"options\": [\n   [\n    \"--split\",\n    \"1\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 1,\n  \"total\": 2,\n  \"coverage\": 0.5,\n  \"by_group\": {\n   \"discord\": [\n    1,\n    2\n   ]\n  },\n  \"majority_services\": 0,\n  \"median_ms\": 100.0,\n  \"stability\": 1.0,\n  \"reasons\": {},\n  \"error\": null\n }\n]",
+    "strategies.txt": "--split 1\n",
+    "strategies_phone.txt": "-s1 -a1\n"
+   },
+   "logged": []
+  },
+  {
+   "name": "csv_quoting_cjk",
+   "scores": [
+    {
+     "strategy": [
+      [
+       "--fake-sni",
+       "a,\"б\""
+      ],
+      [
+       "--split",
+       "2"
+      ]
+     ],
+     "stage": "full",
+     "ok": 4,
+     "total": 4,
+     "by_group": [
+      [
+       "youtube",
+       [
+        4,
+        4
+       ]
+      ]
+     ],
+     "median_ms": 99.5,
+     "stability": 0.5,
+     "reasons": [
+      [
+       "timeout@tls",
+       1
+      ]
+     ],
+     "error": null
+    }
+   ],
+   "groups": [
+    "youtube"
+   ],
+   "top": 5,
+   "files": {
+    "by_group.txt": "youtube\t100%\tработает\t--fake-sni a,\"б\" --split 2\n",
+    "combined.txt": "-H:\"{list:youtube}\" --fake-sni a,\"б\" --split 2\n",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,cov_youtube,top_failures\n\"--fake-sni a,\"\"б\"\" --split 2\",1.000,4,4,1,0.500,100,1.000,timeout@tls=1\n",
+    "report.json": "[\n {\n  \"args\": \"--fake-sni a,\\\"б\\\" --split 2\",\n  \"options\": [\n   [\n    \"--fake-sni\",\n    \"a,\\\"б\\\"\"\n   ],\n   [\n    \"--split\",\n    \"2\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 4,\n  \"total\": 4,\n  \"coverage\": 1.0,\n  \"by_group\": {\n   \"youtube\": [\n    4,\n    4\n   ]\n  },\n  \"majority_services\": 1,\n  \"median_ms\": 99.5,\n  \"stability\": 0.5,\n  \"reasons\": {\n   \"timeout@tls\": 1\n  },\n  \"error\": null\n }\n]",
+    "strategies.txt": "--fake-sni a,\"б\" --split 2\n",
+    "strategies_phone.txt": "-n 'a,\"б\"' -s2 -a1\n"
+   },
+   "logged": []
+  },
+  {
+   "name": "top_zero",
+   "scores": [
+    {
+     "strategy": [
+      [
+       "--disorder",
+       "1"
+      ]
+     ],
+     "stage": "full",
+     "ok": 9,
+     "total": 10,
+     "by_group": [
+      [
+       "youtube",
+       [
+        5,
+        5
+       ]
+      ],
+      [
+       "discord",
+       [
+        4,
+        5
+       ]
+      ]
+     ],
+     "median_ms": 120.0,
+     "stability": 1.0,
+     "reasons": [
+      [
+       "timeout@tls",
+       2
+      ],
+      [
+       "eof@tls",
+       1
+      ],
+      [
+       "reset@tls",
+       1
+      ],
+      [
+       "short_read@body",
+       1
+      ]
+     ],
+     "error": null
+    }
+   ],
+   "groups": [
+    "youtube"
+   ],
+   "top": 0,
+   "files": {
+    "by_group.txt": "youtube\t100%\tработает\t--disorder 1\n",
+    "combined.txt": "-H:\"{list:youtube}\" --disorder 1\n",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,cov_youtube,top_failures\n--disorder 1,0.900,9,10,2,1.000,120,1.000,timeout@tls=2; eof@tls=1; reset@tls=1\n",
+    "report.json": "[\n {\n  \"args\": \"--disorder 1\",\n  \"options\": [\n   [\n    \"--disorder\",\n    \"1\"\n   ]\n  ],\n  \"stage\": \"full\",\n  \"ok\": 9,\n  \"total\": 10,\n  \"coverage\": 0.9,\n  \"by_group\": {\n   \"youtube\": [\n    5,\n    5\n   ],\n   \"discord\": [\n    4,\n    5\n   ]\n  },\n  \"majority_services\": 2,\n  \"median_ms\": 120.0,\n  \"stability\": 1.0,\n  \"reasons\": {\n   \"timeout@tls\": 2,\n   \"eof@tls\": 1,\n   \"reset@tls\": 1,\n   \"short_read@body\": 1\n  },\n  \"error\": null\n }\n]",
+    "strategies.txt": "\n",
+    "strategies_phone.txt": ""
+   },
+   "logged": []
+  },
+  {
+   "name": "empty",
+   "scores": [],
+   "groups": [
+    "youtube"
+   ],
+   "top": 15,
+   "files": {
+    "by_group.txt": "",
+    "combined.txt": "",
+    "report.csv": "args,coverage,ok,total,services,stability,median_ms,cov_youtube,top_failures\n",
+    "report.json": "[]",
+    "strategies.txt": "",
+    "strategies_phone.txt": ""
+   },
+   "logged": []
+  }
+ ],
+ "verify": {
+  "rows": [
+   {
+    "strategy": [
+     [
+      "--disorder",
+      "1"
+     ]
+    ],
+    "group": "youtube",
+    "ok": 5,
+    "total": 5
+   },
+   {
+    "strategy": [
+     [
+      "--disorder",
+      "1"
+     ]
+    ],
+    "group": "discord",
+    "ok": 2,
+    "total": 5
+   }
+  ],
+  "text": "--disorder 1\tyoutube\t5/5\tработает\n--disorder 1\tdiscord\t2/5\tменьшинство\n"
+ },
+ "jsonl": {
+  "clean_line": "{\"args\": \"--disorder 1 --tlsrec 1+s\", \"options\": [[\"--disorder\", \"1\"], [\"--tlsrec\", \"1+s\"]], \"stage\": \"full\", \"ok\": 3, \"total\": 4, \"coverage\": 0.75, \"by_group\": {\"g\": [3, 4]}, \"majority_services\": 1, \"median_ms\": 10.0, \"stability\": 0.5, \"reasons\": {\"timeout@tls\": 1}, \"error\": null}",
+  "legacy_line": "{\"args\": \"--fake -1 --ttl 8\", \"options\": [[\"--fake\", \"-1\", \"--ttl\", \"8\"]], \"stage\": \"full\", \"ok\": 2, \"total\": 3, \"coverage\": 0.6667, \"by_group\": {\"youtube\": [2, 3]}, \"majority_services\": 1, \"median_ms\": 200.0, \"stability\": 1.0, \"reasons\": {}, \"error\": null}",
+  "legacy_separated_line": "{\"args\": \"--fake -1 --ttl 8\", \"options\": [[\"--fake\", \"-1\"], [\"--ttl\", \"8\"]], \"stage\": \"full\", \"ok\": 2, \"total\": 3, \"coverage\": 0.6667, \"by_group\": {\"youtube\": [2, 3]}, \"majority_services\": 1, \"median_ms\": 200.0, \"stability\": 1.0, \"reasons\": {}, \"error\": null}",
+  "clean_score": {
+   "strategy": [
+    [
+     "--disorder",
+     "1"
+    ],
+    [
+     "--tlsrec",
+     "1+s"
+    ]
+   ],
+   "stage": "full",
+   "ok": 3,
+   "total": 4,
+   "by_group": [
+    [
+     "g",
+     [
+      3,
+      4
+     ]
+    ]
+   ],
+   "median_ms": 10.0,
+   "stability": 0.5,
+   "reasons": [
+    [
+     "timeout@tls",
+     1
+    ]
+   ],
+   "error": null
+  },
+  "legacy_score": {
+   "strategy": [
+    [
+     "--fake",
+     "-1",
+     "--ttl",
+     "8"
+    ]
+   ],
+   "stage": "full",
+   "ok": 2,
+   "total": 3,
+   "by_group": [
+    [
+     "youtube",
+     [
+      2,
+      3
+     ]
+    ]
+   ],
+   "median_ms": 200.0,
+   "stability": 1.0,
+   "reasons": [],
+   "error": null
+  }
+ }
+}

@@ -265,19 +265,19 @@ search-dpi/
 
 ## Этап 7. Цели, экспорт и хранение (`targets`, `export`) (M)
 
-- [ ] 7.1. `targets`: `Target`, `DEFAULT_GROUPS`, `ReadSitesFile` (отрезать схему и путь), `BuildTargets` (режим `replace` для `--urls`), `Baseline` (две попытки, пул из 8), `PickSearchTargets` (цели, умершие на `connect`, в поиск не идут), чтение каталога `urls/*.txt` (имя файла = имя группы).
-- [ ] 7.2. **Встраивание данных:** `go:embed` для `urls/*.txt` и `byebyedpi-config.txt`. Один источник правды для CLI и AAR. Флаги `--urls` и `--corpus` на ПК переопределяют встроенное.
-- [ ] 7.3. `results.jsonl`: чтение и запись в **той же JSON-схеме** (`args`, `options`, `stage`, `ok`, `total`, `coverage`, `by_group`, `majority_services`, `median_ms`, `stability`, `reasons`, `error`). Тест совместимости: файл, созданный Python-версией, читается Go-версией и наоборот.
+- [x] 7.1. `targets`: `Target`, `DEFAULT_GROUPS`, `ReadSitesFile` (отрезать схему и путь), `BuildTargets` (режим `replace` для `--urls`), `Baseline` (две попытки, пул из 8), `PickSearchTargets` (цели, умершие на `connect`, в поиск не идут), чтение каталога `urls/*.txt` (имя файла = имя группы).
+- [x] 7.2. **Встраивание данных:** `go:embed` для `urls/*.txt` и `byebyedpi-config.txt`. Один источник правды для CLI и AAR. Флаги `--urls` и `--corpus` на ПК переопределяют встроенное.
+- [x] 7.3. `results.jsonl`: чтение и запись в **той же JSON-схеме** (`args`, `options`, `stage`, `ok`, `total`, `coverage`, `by_group`, `majority_services`, `median_ms`, `stability`, `reasons`, `error`). Тест совместимости: файл, созданный Python-версией, читается Go-версией и наоборот.
   - Внимание: поле `options` в Python-версии хранит слитные параметры. Читать оба представления (через `Clean`), писать новое.
-- [ ] 7.4. Экспорт файлов результатов:
+- [x] 7.4. Экспорт файлов результатов:
   - `strategies.txt` (топ-N, аргументы без `--ip/--port`);
   - `strategies_phone.txt` (короткие ключи с `-a1` в каждой группе; строки, которые не разобрались, пропускаются с сообщением, как сейчас);
   - `by_group.txt` (`группа<TAB>покрытие<TAB>вердикт<TAB>аргументы`);
   - `combined.txt` (формат `-H:"{list:...}" ... -An ...`, помечен экспериментальным);
   - `verify.txt`, `report.json` (с отступом 1), `report.csv` (заголовок и порядок колонок прежние);
   - каталог результатов `results/<YYYYMMDD-HHMMSS>/`.
-- [ ] 7.5. Кодировка вывода: UTF-8 без BOM, `\n` как перевод строки на всех платформах (в Python под Windows это обходится отдельной функцией `_utf8_stdio`).
-- [ ] 7.6. Тесты: перенос `ExportTests`, `UrlsDirTests`, `PreConfigTests`, golden-сверка файлов экспорта на фиксированном наборе `Score`.
+- [x] 7.5. Кодировка вывода: UTF-8 без BOM, `\n` как перевод строки на всех платформах (в Python под Windows это обходится отдельной функцией `_utf8_stdio`).
+- [x] 7.6. Тесты: перенос `ExportTests`, `UrlsDirTests`, `PreConfigTests`, golden-сверка файлов экспорта на фиксированном наборе `Score`.
 
 **Готово, когда:** экспорт по фиксированным входным данным побайтово совпадает с Python-версией (кроме согласованных в ADR различий).
 

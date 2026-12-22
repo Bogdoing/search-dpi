@@ -14,9 +14,12 @@ byebyedpi-config.txt), а Python-модули — из корня репозит
 """
 from __future__ import annotations
 
+import io
 import json
 import random
 import sys
+import tempfile
+from contextlib import redirect_stdout
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -505,6 +508,180 @@ def dump_operators() -> None:
     })
 
 
+def _targets_json(targets) -> list:
+    return [[t.group, t.host, t.port] for t in targets]
+
+
+def dump_targets() -> None:
+    """Цели, чтение списков, каталог urls и отбор для поиска (этап 7.1)."""
+    site_text = "# комментарий\nhttps://youtu.be/\ni.ytimg.com\nhttps://youtu.be/\n"
+    override_text = "override.test\n"
+    build_cases = []
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        extra = root / "extra.txt"
+        extra.write_text(site_text, encoding="utf-8")
+        override = root / "override.txt"
+        override.write_text(override_text, encoding="utf-8")
+        site_hosts = {
+            "extra.txt": d.read_sites_file(extra),
+            "override.txt": d.read_sites_file(override),
+        }
+        site_cases = [
+            ("sites_extra", None, [("extra", extra)], False),
+            ("sites_override", ["youtube", "discord"], [("youtube", override)], False),
+            ("sites_only_control_plus_extra", ["discord"], [("extra", extra)], False),
+            ("replace_builtin", None, [], True),
+        ]
+        for name, groups, specs, replace in site_cases:
+            build_cases.append({
+                "name": name,
+                "groups": groups,
+                "sites": [[group, path.name] for group, path in specs],
+                "replace": replace,
+                "targets": _targets_json(
+                    d.build_targets(groups, [f"{g}={p}" for g, p in specs], replace)),
+            })
+
+    rows_spec = [
+        ("control", "c.test", True, "ok", "http"),
+        ("youtube", "available.test", True, "ok", "http"),
+        ("youtube", "nodns.test", False, "dns", "connect"),
+        ("telegram", "noip.test", False, "timeout", "connect"),
+        ("discord", "blocked.test", False, "timeout", "tls"),
+        ("youtube", "reset.test", False, "reset", "tls"),
+    ]
+    rows = [(d.Target(g, h), d.CheckResult(ok, reason, stage, 1.0))
+            for g, h, ok, reason, stage in rows_spec]
+    blocked, hopeless = d.pick_search_targets(rows)
+
+    urls_targets = d._targets_from(
+        type("Args", (), {"groups": None, "sites": None, "urls": INPUT_DIR / "urls"})())
+    filtered_targets = d._targets_from(
+        type("Args", (), {"groups": "youtube,general", "sites": None, "urls": None})())
+
+    write_json("targets.json", {
+        "default_groups": [{"name": g, "hosts": list(v)} for g, v in d.DEFAULT_GROUPS.items()],
+        "builtin": _targets_json(d.build_targets(None, [])),
+        "filtered": _targets_json(filtered_targets),
+        "replace": _targets_json(d.build_targets(None, [], replace=True)),
+        "site_files": {"extra.txt": site_text, "override.txt": override_text},
+        "site_hosts": site_hosts,
+        "sites_cases": build_cases,
+        "urls_dir": _targets_json(urls_targets),
+        "pick": {
+            "blocked": [t.host for t, _ in blocked],
+            "hopeless": [t.host for t, _ in hopeless],
+        },
+    })
+
+
+def _score_input(sc) -> dict:
+    return {
+        "strategy": strat_json(sc.strategy),
+        "stage": sc.stage,
+        "ok": sc.ok,
+        "total": sc.total,
+        "by_group": [[g, list(v)] for g, v in sc.by_group.items()],
+        "median_ms": sc.median_ms,
+        "stability": sc.stability,
+        "reasons": [[k, v] for k, v in sc.reasons.items()],
+        "error": sc.error,
+    }
+
+
+def _export_case(name, scores, groups, top) -> dict:
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            d.export(out, {s.strategy: s for s in scores}, groups, top)
+        files = {}
+        for p in sorted(out.iterdir()):
+            # read_text с newline=None приводит переводы строк к \n на всех ОС.
+            files[p.name] = p.read_text(encoding="utf-8")
+    return {
+        "name": name,
+        "scores": [_score_input(s) for s in scores],
+        "groups": list(groups),
+        "top": top,
+        "files": files,
+        "logged": buf.getvalue().splitlines(),
+    }
+
+
+def dump_export() -> None:
+    """Файлы экспорта, verify и совместимость results.jsonl (этапы 7.3–7.5)."""
+    s1 = d.Score((("--disorder", "1"),), "full", 9, 10,
+                 {"youtube": [5, 5], "discord": [4, 5]}, 120.0, 1.0,
+                 {"timeout@tls": 2, "eof@tls": 1, "reset@tls": 1, "short_read@body": 1})
+    s2 = d.Score((("--fake", "-1"), ("--ttl", "8")), "full", 5, 10,
+                 {"youtube": [0, 5], "discord": [5, 5]}, 150.0, 1.0,
+                 {"tls_cert@tls": 3, "reset@tls": 2}, 'ошибка "x"')
+    s3 = d.Score((("--split", "2"),), "screen", 0, 6)
+    files_case = _export_case("files", [s1, s2, s3], ["youtube", "discord"], 15)
+
+    legacy = (("-d1",), ("-a2",), ("--auto",), ("s",), ("--tlsrec",), ("1+s",))
+    merged = (("--fake", "-1", "--ttl", "8"),)
+    lower = (("--split", "3"),)
+    phone_scores = [d.Score(st, "full", ok, 10)
+                    for st, ok in [(lower, 2), (merged, 6), (legacy, 9)]]
+    phone_case = _export_case("phone_legacy", phone_scores, [], 2)
+
+    skip_strategy = (("--no-udp",), ("-d1",))
+    skip_case = _export_case("phone_skip", [d.Score(skip_strategy, "full", 1, 1)], [], 1)
+
+    half = d.Score((("--split", "1"),), "full", 1, 2, {"discord": [1, 2]}, 100.0, 1.0)
+    majority_case = _export_case("combined_minority", [half], ["discord"], 5)
+
+    quoted = d.Score((("--fake-sni", 'a,"б"'), ("--split", "2")), "full", 4, 4,
+                     {"youtube": [4, 4]}, 99.5, 0.5,
+                     {"timeout@tls": 1})
+    quoted_case = _export_case("csv_quoting_cjk", [quoted], ["youtube"], 5)
+
+    top_zero_case = _export_case("top_zero", [s1], ["youtube"], 0)
+
+    empty_case = _export_case("empty", [], ["youtube"], 15)
+
+    verify_rows = [
+        {"strategy": [["--disorder", "1"]],
+         "group": "youtube", "ok": 5, "total": 5},
+        {"strategy": [["--disorder", "1"]],
+         "group": "discord", "ok": 2, "total": 5},
+    ]
+    verify_lines = []
+    for row in verify_rows:
+        ok, tot = row["ok"], row["total"]
+        verdict = "работает" if (tot > 0 and ok * 2 > tot) else "меньшинство"
+        verify_lines.append(f"{d.fmt(tuple(tuple(o) for o in row['strategy']))}\t"
+                            f"{row['group']}\t{ok}/{tot}\t{verdict}")
+    verify_text = "\n".join(verify_lines) + ("\n" if verify_lines else "")
+
+    clean = d.Score((("--disorder", "1"), ("--tlsrec", "1+s")), "full", 3, 4,
+                    {"g": [3, 4]}, 10.0, 0.5, {"timeout@tls": 1})
+    legacy_jsonl = d.Score((("--fake", "-1", "--ttl", "8"),), "full", 2, 3,
+                           {"youtube": [2, 3]}, 200.0, 1.0)
+    clean_line = json.dumps(clean.to_json(), ensure_ascii=False)
+    legacy_line = json.dumps(legacy_jsonl.to_json(), ensure_ascii=False)
+    legacy_parsed = sl.parse_tokens(d.flatten(legacy_jsonl.strategy))
+    legacy_separated = d.Score(legacy_parsed, "full", 2, 3,
+                               {"youtube": [2, 3]}, 200.0, 1.0)
+    legacy_separated_line = json.dumps(legacy_separated.to_json(), ensure_ascii=False)
+
+    write_json("export.json", {
+        "cases": [files_case, phone_case, skip_case, majority_case,
+                  quoted_case, top_zero_case, empty_case],
+        "verify": {"rows": verify_rows, "text": verify_text},
+        "jsonl": {
+            "clean_line": clean_line,
+            "legacy_line": legacy_line,
+            "legacy_separated_line": legacy_separated_line,
+            "clean_score": _score_input(clean),
+            "legacy_score": _score_input(legacy_jsonl),
+        },
+    })
+
+
 def main() -> int:
     if not INPUT_DIR.is_dir():
         print(f"нет каталога входных данных: {INPUT_DIR}", file=sys.stderr)
@@ -513,6 +690,8 @@ def main() -> int:
     dump_gen()
     dump_eval()
     dump_operators()
+    dump_targets()
+    dump_export()
     return 0
 
 

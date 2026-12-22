@@ -8,6 +8,7 @@ import (
 
 	"github.com/Bogdoing/search-dpi/search-dpi-go/core/gen"
 	"github.com/Bogdoing/search-dpi/search-dpi-go/core/strategy"
+	"github.com/Bogdoing/search-dpi/search-dpi-go/core/targets"
 )
 
 // Значения по умолчанию из dpi_tuner.Config (Python-эталон).
@@ -127,13 +128,9 @@ func (c Config) Normalized() Config {
 	return c
 }
 
-// Target — минимальная цель проверки этапа 5. Полное чтение списков целей
-// (DEFAULT_GROUPS, baseline и т. п.) переносится на этапе 7.
-type Target struct {
-	Group string
-	Host  string
-	Port  int
-}
+// Target — псевдоним targets.Target: цель проверки и оценки. Определение
+// живёт в core/targets, чтобы пакет целей не зависел от eval.
+type Target = targets.Target
 
 func normalizeTarget(t Target) Target {
 	if t.Port <= 0 {
