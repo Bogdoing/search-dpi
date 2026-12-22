@@ -295,13 +295,7 @@ func optionFromTokens(toks []string) strategy.Option {
 // из pool. У стратегий с --auto (kind other) порядок групп не меняется.
 func Mutations(s strategy.Strategy, pool []strategy.Strategy) []strategy.Strategy {
 	out := []strategy.Strategy{}
-	hasOther := false
-	for _, o := range s.Options {
-		if o.Kind() == "other" {
-			hasOther = true
-			break
-		}
-	}
+	hasOther := strategy.HasOrderOther(s)
 	for i, o := range s.Options {
 		for _, newOpt := range MutateOption(o) {
 			opts := cloneOptions(s.Options)

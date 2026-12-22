@@ -263,6 +263,30 @@ func IsAuto(o Option) bool {
 	return strings.HasPrefix(t, "-A") && len(t) > 2
 }
 
+// HasOrderOther сообщает, фиксирует ли стратегия порядок параметров из-за
+// «прочих» параметров (--auto, -T, --mod-http и т. п.). В слитной модели
+// Python --ttl/--md5sig входили в Option с --fake и имели kind=fake, поэтому
+// в раздельной модели Go рядом с --fake они «прочими» не считаются (ADR-1).
+func HasOrderOther(s Strategy) bool {
+	hasFake := false
+	for _, o := range s.Options {
+		if o.Name == "--fake" {
+			hasFake = true
+			break
+		}
+	}
+	for _, o := range s.Options {
+		if o.Kind() != "other" {
+			continue
+		}
+		if hasFake && (o.Name == "--ttl" || o.Name == "--md5sig") {
+			continue
+		}
+		return true
+	}
+	return false
+}
+
 // AutoGroups делит параметры на группы между --auto (сами --auto не входят).
 func AutoGroups(s Strategy) [][]Option {
 	groups := [][]Option{}
