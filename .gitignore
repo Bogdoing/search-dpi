@@ -17,3 +17,7 @@ urls/z.txt
 # Сборка вендоренного ByeDPI (byedpi/.gitignore покрывает то же внутри каталога)
 byedpi/ciadpi
 byedpi/*.o
+
+# Сборки exe
+build/
+dist/
