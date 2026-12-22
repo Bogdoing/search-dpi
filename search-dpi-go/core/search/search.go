@@ -95,8 +95,15 @@ func NewSearcher(ev Evaluator, cfg eval.Config, opts ...SearcherOption) *Searche
 // Used — сколько кандидатов израсходовано из max_candidates.
 func (s *Searcher) Used() int { return s.used }
 
+// MaxCandidates — потолок числа кандидатов (cfg.max_candidates в Python).
+func (s *Searcher) MaxCandidates() int { return s.Cfg.MaxCandidates }
+
 // Len — число известных результатов (включая seed).
 func (s *Searcher) Len() int { return len(s.scores) }
+
+// LogLine пишет строку этапа через Log и ProgressSink (для корпусного поиска
+// и других клиентов, которым нужен sr.log из Python).
+func (s *Searcher) LogLine(msg string) { s.stageLog(msg) }
 
 // Scores возвращает результаты в порядке вставки (копия среза).
 func (s *Searcher) Scores() []eval.Score {
