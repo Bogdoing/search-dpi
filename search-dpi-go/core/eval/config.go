@@ -54,6 +54,11 @@ type Config struct {
 	Caps gen.Caps
 	// TimeBudget ограничивает поиск по времени (ADR-8); 0 — без ограничения.
 	TimeBudget time.Duration
+	// Explicit означает, что все поля уже заполнены вызывающим (CLI), и
+	// Normalized не должен подменять нулевые/отрицательные значения
+	// умолчаниями. Нужно, чтобы сохранять осознанные значения флагов, как
+	// Python Config (например, max_candidates=0).
+	Explicit bool
 }
 
 // DefaultConfig возвращает конфигурацию со значениями по умолчанию из Python.
@@ -80,6 +85,9 @@ func DefaultConfig() Config {
 // Нужна, чтобы Config{Ciadpi: "..."} в тестах и вызовах вёл себя как Python
 // Config с умолчаниями dataclass.
 func (c Config) Normalized() Config {
+	if c.Explicit {
+		return c
+	}
 	if c.Ciadpi == "" {
 		c.Ciadpi = DefaultCiadpi
 	}

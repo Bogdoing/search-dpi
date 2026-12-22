@@ -89,6 +89,19 @@ func TestDefaultConfigMatchesPython(t *testing.T) {
 	}
 }
 
+func TestExplicitConfigPreservesZeroAndNegativeValues(t *testing.T) {
+	cfg := DefaultConfig()
+	cfg.Workers = 0
+	cfg.MaxCandidates = 0
+	cfg.Top = -1
+	cfg.Timeout = -2
+	cfg.Explicit = true
+	got := cfg.Normalized()
+	if !reflect.DeepEqual(got, cfg) {
+		t.Fatalf("Explicit Normalized изменил конфигурацию: got %+v, want %+v", got, cfg)
+	}
+}
+
 func TestScoreMajorityAndCoverageRules(t *testing.T) {
 	sc := Score{
 		Stage:   "full",

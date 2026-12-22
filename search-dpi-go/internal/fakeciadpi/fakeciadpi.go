@@ -28,6 +28,9 @@ const (
 	EnvReject = "DPI_FAKE_REJECT"
 	// EnvHTTPPort — порт локального HTTP-сервера для ModeProxy.
 	EnvHTTPPort = "DPI_FAKE_HTTP_PORT"
+	// EnvProxyAlways — если равно "1", ModeProxy проксирует и без --disorder.
+	// Нужно CLI-тестам: шаг 2 запускает ciadpi без параметров.
+	EnvProxyAlways = "DPI_FAKE_PROXY_ALWAYS"
 )
 
 // RunIfEnabled проверяет EnvMode. Если переменная пуста, возвращает (0, false).
@@ -162,7 +165,7 @@ func runProxy(args []string) int {
 		fmt.Fprintf(os.Stderr, "fakeciadpi: неверный %s=%q\n", EnvHTTPPort, rawHTTP)
 		return 2
 	}
-	works := hasArg(args, "--disorder")
+	works := hasArg(args, "--disorder") || os.Getenv(EnvProxyAlways) == "1"
 	ln, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(port)))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
