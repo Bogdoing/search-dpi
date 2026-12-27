@@ -11,3 +11,4 @@ signaler-pa.youtube.com
 youtubei.googleapis.com
 manifest.googlevideo.com
 yt3.googleusercontent.com
+music.youtube.com
